@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { getDb } from '@/lib/db';
-import { Case, Evidence, TimelineEvent, Communication, Complaint, Reminder } from '@/lib/types';
+import { Case, Evidence, TimelineEvent, Communication, Complaint, Reminder, Profile } from '@/lib/types';
 import { calculateEvidenceStrength } from '@/lib/scoring';
 import { determineNextAction } from '@/lib/ai-analyzer';
+import crypto from 'crypto';
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -26,6 +27,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     const commRows = db.prepare('SELECT * FROM communications WHERE case_id = ? AND user_id = ? ORDER BY date DESC').all(id, user.id) as any[];
     const complaintRows = db.prepare('SELECT * FROM complaints WHERE case_id = ? AND user_id = ? ORDER BY created_at DESC').all(id, user.id) as any[];
     const reminderRows = db.prepare('SELECT * FROM reminders WHERE case_id = ? AND user_id = ? ORDER BY due_date ASC').all(id, user.id) as any[];
+    const profileRow = db.prepare('SELECT * FROM profiles WHERE user_id = ?').get(user.id) as Profile | undefined;
+    const userRow = db.prepare('SELECT id, email, name, phone, role, is_demo, created_at FROM users WHERE id = ?').get(user.id) as any;
 
     const evidence: Evidence[] = evidenceRows.map(e => ({
       ...e,
@@ -48,7 +51,11 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
       reminders: reminderRows
     };
 
-    return NextResponse.json({ case: fullCase });
+    return NextResponse.json({
+      case: fullCase,
+      user: userRow,
+      profile: profileRow
+    });
   } catch (error) {
     console.error('Fetch case error:', error);
     return NextResponse.json({ error: 'Failed to retrieve case details' }, { status: 500 });
@@ -78,7 +85,29 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     const description = body.description || existing.description;
     const claim_amount = body.claim_amount !== undefined ? Number(body.claim_amount) : existing.claim_amount;
     const order_id = body.order_id || existing.order_id;
-    const refund_amount = body.refund_amount !== undefined ? Number(body.refund_amount) : existing.refund_amount;
+    const refund_amount = body.refund_amount !== undefined 
+      ? Number(body.refund_amount) 
+      : (body.resolution_details?.amount_recovered !== undefined ? Number(body.resolution_details.amount_recovered) : existing.refund_amount);
+
+    if (body.resolution_details) {
+      const eventId = `tl_${crypto.randomBytes(6).toString('hex')}`;
+      const utrSuffix = body.resolution_details.refund_utr ? ` (Bank UTR: ${body.resolution_details.refund_utr})` : '';
+      db.prepare(`
+        INSERT INTO timeline_events (
+          id, case_id, user_id, event_date, title, description,
+          event_type, amount, is_milestone, order_index, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, 'resolution', ?, 1, 999, ?)
+      `).run(
+        eventId,
+        id,
+        user.id,
+        now,
+        body.resolution_details.verified_by_proof ? 'Resolution Verified (Bank Settlement)' : 'Resolution Reported by Consumer',
+        (body.resolution_details.notes || 'Settlement recorded.') + utrSuffix,
+        Number(body.resolution_details.amount_recovered) || 0,
+        now
+      );
+    }
 
     // Recalculate Evidence strength
     const evidenceRows = db.prepare('SELECT * FROM evidence WHERE case_id = ?').all(id) as Evidence[];

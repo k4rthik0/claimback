@@ -38,12 +38,14 @@ import {
   Plus,
   CheckSquare
 } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 
 export default function CaseDetailsPage() {
   const params = useParams();
   const caseId = params?.id as string;
   const router = useRouter();
+  const { user, profile } = useAuth();
   const { showToast } = useToast();
 
   const [claim, setClaim] = useState<Case | null>(null);
@@ -76,6 +78,10 @@ export default function CaseDetailsPage() {
     }
   }, [caseId]);
 
+  const complainantName = user?.name || profile?.full_name || (claim?.is_demo ? 'Aarav Sharma' : 'Consumer');
+  const complainantContact = profile?.phone || user?.phone || user?.email || (claim?.is_demo ? '+91 98765 43210' : '[Your Phone / Email]');
+  const complainantAddress = [profile?.city, profile?.state, profile?.pincode].filter(Boolean).join(', ') || (claim?.is_demo ? 'Bengaluru, Karnataka' : 'India');
+
   const handleStatusChange = async (newStatus: CaseStatus) => {
     if (!claim) return;
     if (newStatus === 'Resolved') {
@@ -104,7 +110,7 @@ export default function CaseDetailsPage() {
   const handleDownloadPDF = () => {
     if (!claim) return;
     try {
-      const doc = generateCaseFilePDF(claim, 'Aarav Sharma');
+      const doc = generateCaseFilePDF(claim, complainantName);
       doc.save(`Disputiq_Case_${claim.case_number}.pdf`);
       showToast('Case file PDF downloaded', 'success');
     } catch (err) {
@@ -146,7 +152,7 @@ export default function CaseDetailsPage() {
   const readiness = calculateCaseReadiness(claim);
   const graphNodes = generateEvidenceGraph(claim);
   const platform = PLATFORMS_DATA.find(p => p.id === claim.platform_id || p.name.toLowerCase() === claim.platform_name.toLowerCase());
-  const complaintDrafts = generateComplaintDraft(claim, platform, 'Aarav Sharma', '+91 98765 43210', 'Bengaluru, Karnataka');
+  const complaintDrafts = generateComplaintDraft(claim, platform, complainantName, complainantContact, complainantAddress);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 text-dark-900">
