@@ -11,7 +11,7 @@ import { useToast } from '@/context/ToastContext';
 
 export default function StartCasePage() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
   const { showToast } = useToast();
 
   const [step, setStep] = useState(1);
@@ -103,6 +103,7 @@ export default function StartCasePage() {
 
       if (res.ok) {
         const data = await res.json();
+        await refreshUser();
         setTimeout(() => {
           showToast('Case organized successfully', 'success');
           router.push(`/cases/${data.case_id}`);

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCurrentUser } from '@/lib/auth';
+import { getCurrentUser, generateSessionToken } from '@/lib/auth';
 import { getDb } from '@/lib/db';
 import { calculateEvidenceStrength } from '@/lib/scoring';
 import { determineNextAction } from '@/lib/ai-analyzer';
@@ -305,7 +305,7 @@ export async function POST(req: NextRequest) {
       db.prepare(`
         INSERT INTO reminders (
           id, case_id, user_id, title, due_date, status, source_rule, created_at
-        ) VALUES (?, ?, ?, ?, 'pending', 'Customer Protection (E-Commerce) Rules 2020 - 48h Response Window', ?)
+        ) VALUES (?, ?, ?, ?, ?, 'pending', 'Consumer Protection (E-Commerce) Rules 2020 - 48h Response Window', ?)
       `).run(
         `rem_${crypto.randomBytes(6).toString('hex')}`,
         caseId,
@@ -330,11 +330,22 @@ export async function POST(req: NextRequest) {
 
     tx();
 
-    return NextResponse.json({
+    const token = generateSessionToken(user);
+    const response = NextResponse.json({
       success: true,
       case_id: caseId,
       case_number: caseNumber
     });
+
+    response.cookies.set('cb_session_token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 7 * 24 * 60 * 60
+    });
+
+    return response;
   } catch (error) {
     console.error('Create case error:', error);
     return NextResponse.json({ error: 'Failed to create case' }, { status: 500 });
