@@ -2,6 +2,7 @@
 import React,{useState} from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, BadgeCheck, Mail, FileText, ShieldCheck } from 'lucide-react';
+import HeroAmbient from '@/components/HeroAmbient';
 const evidence=[['Tax invoice',22],['Payment proof',20],['Delivery or pickup record',20],['Platform’s own words',18],['Photos of the problem',10],['Record of your attempts',10]] as const;
 const platforms=['Amazon India','Flipkart','Meesho','Myntra','Zomato','Zepto'];
 export default function Home(){
@@ -12,22 +13,32 @@ export default function Home(){
   {/* Immersive rounded-frame hero, full viewport width */}
   <section className="px-3 sm:px-5 lg:pl-28 lg:pr-8 pt-3">
    <div className="hero-sky relative overflow-hidden rounded-[2.5rem] sm:rounded-[3rem] min-h-[calc(100svh-6.5rem)] flex flex-col">
-    <div className="hero-clouds absolute inset-0 pointer-events-none" />
+    <HeroAmbient />
     {/* Curved arch silhouettes, CSS only */}
     <div className="hero-arch absolute -bottom-40 left-[38%] w-[46rem] h-[30rem] rounded-t-full pointer-events-none hidden md:block" />
     <div className="hero-arch absolute -bottom-52 left-[46%] w-[34rem] h-[26rem] rounded-t-full pointer-events-none hidden md:block" />
     <div className="hero-floor absolute inset-x-0 bottom-0 h-56 pointer-events-none" />
 
-    <div className="relative px-5 sm:px-10 lg:px-14 pt-10 sm:pt-14">
-     <p className="inline-flex items-center gap-2 rounded-full bg-white/70 backdrop-blur px-4 py-2 text-xs font-bold text-dark-900">
-      <BadgeCheck size={15} /> Verified grievance contacts · checked 30 Dec 2026</p>
-     <h1 className="mt-6 text-white/95 font-extrabold tracking-tight leading-[0.95] text-[13.5vw] sm:text-7xl lg:text-8xl xl:text-[7.5rem] drop-shadow-[0_2px_24px_rgba(30,64,120,0.35)]">
-      They have<br/>your money.<br/><span className="text-white/70">Get it back<br/>yourself.</span></h1>
+    <div className="relative px-5 sm:px-10 lg:px-14 pt-10 sm:pt-14 grid lg:grid-cols-12 gap-8 items-center">
+     <div className="lg:col-span-8">
+      <p className="inline-flex items-center gap-2 rounded-full bg-white/70 backdrop-blur px-4 py-2 text-xs font-bold text-dark-900">
+       <BadgeCheck size={15} /> Verified grievance contacts · checked 30 Dec 2026</p>
+      <h1 className="mt-6 text-white font-extrabold tracking-tight leading-[0.95] text-[13.5vw] sm:text-7xl lg:text-8xl xl:text-[7.5rem] drop-shadow-[0_3px_28px_rgba(23,52,102,0.55)]">
+       They have<br/>your money.<br/><span className="text-white/85">Get it back<br/>yourself.</span></h1>
+     </div>
+     {/* Glass overlay: verified contacts — balances the hero's right half */}
+     <div className="lg:col-span-4 glass-panel rounded-[2rem] p-6 space-y-3">
+      <p className="text-xs font-bold uppercase tracking-wider text-slate-600">Verified contacts</p>
+      <div className="flex flex-wrap gap-2">{platforms.map(p=>
+       <Link key={p} href="/playbooks" className="px-3.5 py-1.5 rounded-full bg-white/80 text-sm font-bold">{p}</Link>)}</div>
+      <p className="text-sm text-slate-700">Checked against each company’s official page. Unverified addresses are removed, never guessed.</p>
+      <Link href="/playbooks" className="inline-block font-bold underline text-sm">Platform playbooks →</Link>
+     </div>
     </div>
 
-    <div className="relative mt-auto px-4 sm:px-8 lg:px-12 pb-6 sm:pb-10 pt-16 grid lg:grid-cols-12 gap-5 items-end">
-     {/* Bottom-left white rounded card */}
-     <div className="lg:col-span-5 bg-white rounded-[2rem] p-6 sm:p-8 shadow-editorial-lg space-y-4">
+    <div className="relative mt-auto px-4 sm:px-8 lg:px-12 pb-24 lg:pb-10 pt-16 grid lg:grid-cols-12 gap-5 items-end">
+     {/* Bottom-left glass rounded card, consistent with the overlays */}
+     <div className="lg:col-span-7 glass-panel !bg-white/75 rounded-[2rem] p-6 sm:p-8 space-y-4">
       <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Start with the grievance officer</h2>
       <p className="text-slate-600">Verified grievance emails, a refund letter generator and a scam checker — free, no login, everything runs in your browser.</p>
       <div className="flex flex-wrap gap-2.5">
@@ -38,17 +49,8 @@ export default function Home(){
       <p className="text-xs text-slate-500">No account. Drafts stay on your device. You send every email yourself.</p>
      </div>
 
-     {/* Glass overlay: verified contacts */}
-     <div className="lg:col-span-3 glass-panel rounded-[2rem] p-6 space-y-3">
-      <p className="text-xs font-bold uppercase tracking-wider text-slate-600">Verified contacts</p>
-      <div className="flex flex-wrap gap-2">{platforms.map(p=>
-       <Link key={p} href="/playbooks" className="px-3.5 py-1.5 rounded-full bg-white/80 text-sm font-bold">{p}</Link>)}</div>
-      <p className="text-sm text-slate-700">Checked against each company’s official page. Unverified addresses are removed, never guessed.</p>
-      <Link href="/playbooks" className="inline-block font-bold underline text-sm">Platform playbooks →</Link>
-     </div>
-
      {/* Glass overlay: case readiness */}
-     <div className="lg:col-span-4 glass-panel rounded-[2rem] p-6 space-y-3">
+     <div className="lg:col-span-5 glass-panel rounded-[2rem] p-6 space-y-3">
       <div className="flex items-start justify-between gap-3">
        <div><p className="text-xs font-bold uppercase tracking-wider text-slate-600">Your case file</p>
        <p className="text-4xl font-extrabold tracking-tight mt-1">{score}%</p></div>
@@ -134,9 +136,9 @@ export default function Home(){
 
   <section className="px-3 sm:px-5 lg:pl-28 lg:pr-8 py-10">
    <div className="hero-sky relative overflow-hidden rounded-[2.5rem] px-6 sm:px-12 py-16 sm:py-20">
-    <div className="hero-clouds absolute inset-0 pointer-events-none" />
+    <HeroAmbient />
     <div className="relative flex flex-wrap items-end justify-between gap-6">
-     <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white/95 drop-shadow-[0_2px_20px_rgba(30,64,120,0.35)]">They have your money.<br/><span className="text-white/70">Let’s figure out what happened.</span></h2>
+     <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white drop-shadow-[0_3px_24px_rgba(23,52,102,0.55)]">They have your money.<br/><span className="text-white/85">Let’s figure out what happened.</span></h2>
      <Link href="/tools/grievance-directory" className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-full bg-white text-dark-900 font-bold text-sm shadow-editorial-lg">Write to the grievance officer <ArrowUpRight size={16}/></Link>
     </div>
    </div>

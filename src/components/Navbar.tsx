@@ -57,7 +57,7 @@ export default function Navbar() {
     </nav>
 
     {/* Bottom glass icon bar (mobile / tablet) */}
-    <nav aria-label="Quick tools" className="lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 glass-panel rounded-full p-1.5">
+    <nav aria-label="Quick tools" className="lg:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 glass-panel rounded-full p-1.5">
       {RAIL.slice(0, 5).map(({ href, label, Icon }) => <Link key={href} href={href} title={label} aria-label={label}
         className={`rail-btn w-11 h-11 rounded-full flex items-center justify-center ${pathname === href ? 'bg-dark-900 text-white' : 'bg-white/60 text-dark-900'}`}>
         <Icon size={19} /></Link>)}

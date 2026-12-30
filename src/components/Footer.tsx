@@ -30,7 +30,7 @@ export default function Footer() {
         </ul>
       </div>
     </div>
-    <div className="page-shell pb-28 lg:pb-8 text-xs text-slate-500">
+    <div className="page-shell pb-36 lg:pb-8 text-xs text-slate-500">
       Disputiq is an informational self-help tool, <strong>not</strong> a law firm. It does not provide legal advice or representation and does not guarantee outcomes. Verify contacts on the official source linked for each platform before sending.
     </div>
   </footer>;

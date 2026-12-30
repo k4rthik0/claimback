@@ -59,31 +59,43 @@ h1,h2,h3 { letter-spacing: -0.03em; }
   *,::before,::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
 
-/* Hover-responsive tiles (pointer-fine only; JS gates touch/reduced-motion) */
+/* Reactive tiles everywhere in <main>: lift + slight tilt toward cursor,
+   blue sheen following the pointer, brighter border, deeper shadow,
+   arrow/icon shift. Touch gets a sheen flash + press feedback. */
+main .editorial-card, main .glass, main .glass-panel {
+  position: relative;
+  transition: transform .45s cubic-bezier(.22, 1.36, .36, 1), box-shadow .45s ease, border-color .3s ease;
+}
+main .editorial-card::after, main .glass::after, main .glass-panel::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; opacity: 0; transition: opacity .4s ease;
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%),
+    rgba(111,168,232,0.24), rgba(111,168,232,0.07) 45%, transparent 70%);
+}
+main .editorial-card svg, main .glass svg, main .glass-panel svg { transition: transform .3s cubic-bezier(.16,1,.3,1); }
 @media (hover: hover) and (pointer: fine) {
-  main .editorial-card, main .glass {
-    position: relative;
+  main .editorial-card, main .glass, main .glass-panel {
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
-    transition: transform .45s cubic-bezier(.22, 1.36, .36, 1), box-shadow .45s ease;
     will-change: transform;
   }
-  main .editorial-card::after, main .glass::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit;
-    pointer-events: none; opacity: 0; transition: opacity .4s ease;
-    background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%),
-      rgba(111,168,232,0.22), rgba(111,168,232,0.06) 45%, transparent 70%);
-  }
-  main .editorial-card.tile-active, main .glass.tile-active {
+  main .editorial-card.tile-active, main .glass.tile-active, main .glass-panel.tile-active,
+  main .editorial-card:focus-within, main .glass:focus-within, main .glass-panel:focus-within {
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
-    box-shadow: 0 24px 48px -16px rgba(0,0,0,0.16), 0 8px 24px -8px rgba(111,168,232,0.28),
+    border-color: rgba(111,168,232,0.75);
+    box-shadow: 0 24px 48px -16px rgba(0,0,0,0.16), 0 8px 24px -8px rgba(111,168,232,0.30),
       inset 0 1px 0 rgba(255,255,255,0.85);
-    transition: transform .18s ease-out, box-shadow .3s ease;
+    transition: transform .18s ease-out, box-shadow .3s ease, border-color .3s ease;
   }
-  main .editorial-card.tile-active::after, main .glass.tile-active::after { opacity: 1; }
+  main .tile-active::after, main .editorial-card:focus-within::after,
+  main .glass:focus-within::after, main .glass-panel:focus-within::after { opacity: 1; }
+  main .tile-active svg { transform: translate(2px, -2px); }
 }
+main .tile-touched { border-color: rgba(111,168,232,0.75); }
+main .tile-touched::after { opacity: 1; }
+main .editorial-card:active, main .glass:active, main .glass-panel:active { transform: scale(0.99); }
 @media (prefers-reduced-motion: reduce) {
-  main .editorial-card, main .glass { transform: none !important; }
-  main .editorial-card::after, main .glass::after { display: none; }
+  main .editorial-card, main .glass, main .glass-panel { transform: none !important; }
+  main .editorial-card::after, main .glass::after, main .glass-panel::after { display: none; }
 }
 
 /* Full-bleed shell: content uses the whole viewport, modest padding only.
@@ -97,9 +109,9 @@ h1,h2,h3 { letter-spacing: -0.03em; }
    layered arch silhouettes echoing the reference's curved architecture. */
 .hero-sky {
   background:
-    radial-gradient(46rem 26rem at 82% 8%, rgba(255,255,255,0.75), transparent 60%),
-    radial-gradient(60rem 30rem at 18% 0%, rgba(255,255,255,0.45), transparent 62%),
-    linear-gradient(180deg, #5d92d8 0%, #84aede 34%, #b9d2f2 62%, #e6effc 100%);
+    radial-gradient(46rem 26rem at 82% 8%, rgba(255,255,255,0.55), transparent 60%),
+    radial-gradient(60rem 30rem at 18% 0%, rgba(255,255,255,0.30), transparent 62%),
+    linear-gradient(180deg, #4373b8 0%, #6d9bd6 34%, #a9c6ee 62%, #e6effc 100%);
 }
 .hero-clouds {
   background:
@@ -128,3 +140,62 @@ h1,h2,h3 { letter-spacing: -0.03em; }
 }
 .rail-btn { transition: all .2s cubic-bezier(.16,1,.3,1); }
 .rail-btn:hover { transform: translateY(-1px); background: rgba(255,255,255,0.95); }
+
+/* Calm alive hero: slow aurora waves, drifting clouds, floating orbs,
+   light ribbons, 4 faint sparkles, ~28s shimmer, weak cursor glow.
+   Small amplitudes, long durations; fully off under reduced-motion. */
+.hero-ambient { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-aurora {
+  position: absolute; inset: -30% -20%; opacity: .55; filter: blur(38px);
+  background:
+    radial-gradient(42rem 14rem at 28% 30%, rgba(147,197,253,0.55), transparent 70%),
+    radial-gradient(38rem 12rem at 72% 22%, rgba(191,219,254,0.5), transparent 70%),
+    radial-gradient(30rem 10rem at 55% 48%, rgba(125,211,252,0.35), transparent 70%);
+  animation: auroraDrift 64s ease-in-out infinite alternate;
+}
+.hero-aurora-2 { opacity: .35; animation-duration: 84s; animation-direction: alternate-reverse; }
+@keyframes auroraDrift {
+  from { transform: translate3d(-2%, -1%, 0) rotate(-1deg); }
+  to   { transform: translate3d(2%, 2%, 0) rotate(1.5deg); }
+}
+.hero-clouds-drift { position: absolute; inset: -4% -8%; animation: cloudDrift 110s ease-in-out infinite alternate; }
+@keyframes cloudDrift { from { transform: translateX(-1.5%); } to { transform: translateX(1.5%); } }
+.hero-orb {
+  position: absolute; border-radius: 9999px; filter: blur(2px);
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.95), rgba(191,219,254,0.35) 60%, transparent 72%);
+  animation: orbFloat 30s ease-in-out infinite alternate;
+}
+@keyframes orbFloat { from { transform: translateY(0); } to { transform: translateY(-16px); } }
+.hero-ribbons { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; }
+.hero-ribbons path {
+  fill: none; stroke: rgba(255,255,255,0.65); stroke-width: 1.4;
+  stroke-dasharray: 6 14; animation: ribbonFlow 46s linear infinite;
+}
+@keyframes ribbonFlow { to { stroke-dashoffset: -400; } }
+.hero-spark {
+  position: absolute; width: 5px; height: 5px; border-radius: 9999px;
+  background: rgba(255,255,255,0.9); box-shadow: 0 0 10px 2px rgba(191,219,254,0.8);
+  animation: sparkTwinkle 11s ease-in-out infinite;
+}
+@keyframes sparkTwinkle { 0%,100% { opacity: .15; transform: translateY(0); } 50% { opacity: .8; transform: translateY(-10px); } }
+.hero-shimmer {
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,0.20) 50%, transparent 58%);
+  transform: translateX(-120%); animation: shimmerSweep 28s ease-in-out infinite;
+}
+@keyframes shimmerSweep {
+  0%, 82% { transform: translateX(-120%); }
+  94%, 100% { transform: translateX(120%); }
+}
+.hero-cursor-glow {
+  position: absolute; inset: 0; opacity: .45;
+  background: radial-gradient(24rem circle at var(--hx, 70%) var(--hy, 30%),
+    rgba(255,255,255,0.35), transparent 65%);
+}
+.hero-parallax { transform: translate3d(calc(var(--px, 0) * 1px), calc(var(--py, 0) * 1px), 0); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora, .hero-clouds-drift, .hero-orb, .hero-ribbons path,
+  .hero-spark, .hero-shimmer { animation: none !important; }
+  .hero-shimmer, .hero-cursor-glow { display: none; }
+  .hero-parallax { transform: none; }
+}
