@@ -17,7 +17,7 @@ export default function CaseReadinessCard({ readiness, compact = false }: CaseRe
   };
 
   return (
-    <div className={`rounded-3xl border-2 border-dark-900 bg-white p-6 shadow-editorial text-dark-900 ${compact ? '' : 'space-y-5'}`}>
+    <div className={`rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-6 shadow-editorial text-dark-900 ${compact ? '' : 'space-y-5'}`}>
       <div className="flex items-center justify-between">
         <div>
           <div className="flex items-center gap-1.5">

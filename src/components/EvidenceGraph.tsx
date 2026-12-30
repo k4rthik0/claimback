@@ -48,7 +48,7 @@ export default function EvidenceGraph({ nodes }: EvidenceGraphProps) {
   };
 
   return (
-    <div className="rounded-3xl border-2 border-dark-900 bg-white p-6 sm:p-8 shadow-editorial space-y-6 text-dark-900">
+    <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-6 sm:p-8 shadow-editorial space-y-6 text-dark-900">
       <div className="space-y-1">
         <div className="flex items-center gap-2">
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-electric-indigo">
@@ -67,7 +67,7 @@ export default function EvidenceGraph({ nodes }: EvidenceGraphProps) {
       </div>
 
       {/* Horizontal Flow Line of Nodes */}
-      <div className="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 overflow-x-auto">
+      <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 overflow-x-auto">
         <div className="flex items-center gap-2 min-w-max py-2">
           {nodes.map((node, idx) => {
             const isSelected = selectedNodeId === node.id;
@@ -79,7 +79,7 @@ export default function EvidenceGraph({ nodes }: EvidenceGraphProps) {
                   className={`p-3 rounded-2xl border-2 text-left transition-all flex flex-col justify-between space-y-2 min-w-[130px] ${
                     isSelected
                       ? 'bg-dark-900 text-white border-dark-900 shadow-editorial-sm scale-105'
-                      : 'bg-white text-dark-900 border-dark-900 hover:bg-slate-100'
+                      : 'bg-white/70 backdrop-blur-md text-dark-900 border-dark-900 hover:bg-slate-100'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">
@@ -116,7 +116,7 @@ export default function EvidenceGraph({ nodes }: EvidenceGraphProps) {
 
       {/* Selected Node Inspection Card */}
       {selectedNode && (
-        <div className="rounded-2xl border-2 border-dark-900 bg-electric-limeGlow/40 p-5 space-y-3 text-xs">
+        <div className="rounded-2xl border border-black/10 bg-electric-limeGlow/40 p-5 space-y-3 text-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-dark-900/10 pb-3">
             <div className="flex items-center gap-2">
               <span className="p-2 rounded-xl bg-white border border-dark-900 text-dark-900">

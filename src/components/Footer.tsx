@@ -5,7 +5,7 @@ import { ShieldCheck, ExternalLink } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-100 bg-white text-slate-600 text-xs">
+    <footer className="bg-white/40 backdrop-blur-md text-slate-600 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 text-left">
           {/* Brand Col */}
@@ -14,9 +14,9 @@ export default function Footer() {
             <p className="text-slate-600 leading-relaxed max-w-sm font-normal text-xs pt-1">
               Organize scattered evidence from purchases and services into structured, audit-ready case files.
             </p>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-mono font-medium text-dark-900">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/60 border border-white/60 text-[11px] font-medium text-dark-900">
               <ShieldCheck className="w-3.5 h-3.5 text-dark-900" />
-              <span>INDIA CONSUMER REDRESSAL OS</span>
+              <span>India consumer redressal</span>
             </div>
           </div>
 

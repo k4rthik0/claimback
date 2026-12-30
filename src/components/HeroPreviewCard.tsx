@@ -45,7 +45,7 @@ const SCENARIOS: Scenario[] = [
     id: 'refund_pending',
     label: 'Refund not received',
     platform: 'Amazon India',
-    logo: '🛍️',
+    logo: 'F',
     caseNumber: 'DQ-2026-84920',
     item: 'Sony WH-CH720N Wireless Headphones',
     amount: 4999,
@@ -78,7 +78,7 @@ I am writing to register a formal dispute regarding non-receipt of refund for re
     id: 'wrong_product',
     label: 'Wrong product',
     platform: 'Flipkart',
-    logo: '🛒',
+    logo: 'F',
     caseNumber: 'DQ-2026-91042',
     item: 'Motorola Edge 50 Pro (12GB/256GB)',
     amount: 29999,
@@ -111,7 +111,7 @@ Defective electronics item delivered with cracked screen despite intact shipping
     id: 'never_arrived',
     label: 'Order never arrived',
     platform: 'Zepto / Blinkit',
-    logo: '⚡',
+    logo: 'Z',
     caseNumber: 'DQ-2026-38491',
     item: 'Quick Grocery Order (12 Items)',
     amount: 1850,
@@ -165,7 +165,7 @@ export default function HeroPreviewCard() {
   ];
 
   return (
-    <div className="w-full rounded-2xl border-2 border-dark-900 bg-white shadow-editorial-lg overflow-hidden text-left text-dark-900 transition-all">
+    <div className="w-full rounded-2xl border border-black/10 bg-white/70 backdrop-blur-md shadow-editorial-lg overflow-hidden text-left text-dark-900 transition-all">
       {/* Top Bar: Interactive Scenario Selector Tabs */}
       <div className="px-4 py-3 bg-slate-100 border-b-2 border-dark-900 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
@@ -174,7 +174,7 @@ export default function HeroPreviewCard() {
         </div>
 
         {/* 3 Scenario Buttons */}
-        <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border-2 border-dark-900 text-xs">
+        <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-black/10 text-xs">
           {SCENARIOS.map((scen) => (
             <button
               key={scen.id}
@@ -243,7 +243,7 @@ export default function HeroPreviewCard() {
         </div>
 
         {/* Evidence Strength Gauge */}
-        <div className="p-3.5 rounded-2xl bg-electric-limeGlow border-2 border-dark-900 flex items-center gap-3 shrink-0 shadow-editorial-sm">
+        <div className="p-3.5 rounded-2xl bg-electric-limeGlow border border-black/10 flex items-center gap-3 shrink-0 shadow-editorial-sm">
           <div>
             <span className="text-[10px] font-mono uppercase font-bold text-dark-900 block tracking-wider">
               Evidence Strength
@@ -253,7 +253,7 @@ export default function HeroPreviewCard() {
               <span className="text-xs text-dark-900/60 font-bold">/100</span>
             </div>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-white border-2 border-dark-900 flex items-center justify-center text-dark-900">
+          <div className="w-9 h-9 rounded-xl bg-white border border-black/10 flex items-center justify-center text-dark-900">
             <ShieldCheck className="w-5 h-5 text-dark-900" />
           </div>
         </div>
@@ -329,7 +329,7 @@ export default function HeroPreviewCard() {
       {previewTab === 'evidence' && (
         <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           {current.evidenceItems.map((item, idx) => (
-            <div key={idx} className="p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 flex items-center justify-between gap-2">
+            <div key={idx} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 truncate">
                 <FileText className="w-4 h-4 text-dark-900 shrink-0" />
                 <div className="truncate">
@@ -371,12 +371,12 @@ export default function HeroPreviewCard() {
       {/* Tab 4: Grievance Notice */}
       {previewTab === 'letter' && (
         <div className="p-6 relative text-xs">
-          <div className="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 text-dark-900 font-mono text-[11px] leading-relaxed whitespace-pre-wrap max-h-48 overflow-y-auto">
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-dark-900 font-mono text-[11px] leading-relaxed whitespace-pre-wrap max-h-48 overflow-y-auto">
             {current.sampleComplaintSnippet}
           </div>
           <button
             onClick={handleCopyLetter}
-            className="absolute top-8 right-8 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-dark-900 text-[11px] font-bold flex items-center gap-1 transition-colors border-2 border-dark-900 shadow-editorial-sm"
+            className="absolute top-8 right-8 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-dark-900 text-[11px] font-bold flex items-center gap-1 transition-colors border border-black/10 shadow-editorial-sm"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
             {copied ? 'Copied' : 'Copy Text'}
@@ -397,7 +397,7 @@ export default function HeroPreviewCard() {
 
         <Link
           href={current.caseLink}
-          className="px-4 py-2 rounded-xl bg-dark-900 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider shrink-0 flex items-center justify-center gap-1.5 transition-all border-2 border-dark-900 shadow-editorial-sm hover:-translate-y-0.5"
+          className="px-4 py-2 rounded-xl bg-dark-900 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider shrink-0 flex items-center justify-center gap-1.5 transition-all border border-black/10 shadow-editorial-sm hover:-translate-y-0.5"
         >
           Open Case File <ArrowRight className="w-3.5 h-3.5 text-electric-lime" />
         </Link>

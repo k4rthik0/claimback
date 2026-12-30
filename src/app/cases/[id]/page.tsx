@@ -14,6 +14,7 @@ import EvidenceCard from '@/components/EvidenceCard';
 import UploadDropzone, { UploadedFileItem } from '@/components/UploadDropzone';
 import ComplaintPreview from '@/components/ComplaintPreview';
 import ResolutionModal from '@/components/ResolutionModal';
+import SelfServePanel from '@/components/SelfServePanel';
 import {
   generateCaseBrief,
   generateWhatHappenedNarrative,
@@ -50,7 +51,7 @@ export default function CaseDetailsPage() {
 
   const [claim, setClaim] = useState<Case | null>(null);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'overview' | 'what_happened' | 'evidence_graph' | 'timeline' | 'communications' | 'evidence_inbox' | 'complaints'>('overview');
+  const [activeTab, setActiveTab] = useState<'self_serve' | 'overview' | 'what_happened' | 'evidence_graph' | 'timeline' | 'communications' | 'evidence_inbox' | 'complaints'>('self_serve');
   const [updatingStatus, setUpdatingStatus] = useState(false);
   const [resolutionModalOpen, setResolutionModalOpen] = useState(false);
   const [uploadInboxOpen, setUploadInboxOpen] = useState(false);
@@ -158,10 +159,10 @@ export default function CaseDetailsPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 text-dark-900">
       {/* Demo Mode Notice */}
       {claim.is_demo && (
-        <div className="p-3.5 rounded-2xl bg-amber-100 border-2 border-dark-900 text-dark-900 text-xs font-bold flex items-center justify-between shadow-editorial-sm">
+        <div className="p-3.5 rounded-2xl bg-amber-100 border border-black/10 text-dark-900 text-xs font-bold flex items-center justify-between shadow-editorial-sm">
           <span className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-amber-600 animate-pulse" />
-            SIMULATED DEMO CASE // SONY HEADPHONES DISPUTE
+            Simulated Demo Case · Sony Headphones Dispute
           </span>
           <span className="text-[10px] uppercase font-mono font-black px-2 py-0.5 rounded bg-white border border-dark-900">
             DEMO RECORD
@@ -176,14 +177,14 @@ export default function CaseDetailsPage() {
       />
 
       {/* Action Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-slate-50 rounded-2xl border-2 border-dark-900 shadow-editorial-sm text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-slate-50 rounded-2xl border border-black/10 shadow-editorial-sm text-xs">
         <div className="flex items-center gap-3">
           <span className="font-bold text-dark-900">Case Status:</span>
           <select
             value={claim.status}
             disabled={updatingStatus}
             onChange={(e) => handleStatusChange(e.target.value as CaseStatus)}
-            className="px-3.5 py-1.5 rounded-xl border-2 border-dark-900 text-xs font-black bg-white focus:outline-none focus:ring-2 focus:ring-dark-900 shadow-editorial-sm"
+            className="px-3.5 py-1.5 rounded-xl border border-black/10 text-xs font-black bg-white focus:outline-none focus:ring-2 focus:ring-dark-900 shadow-editorial-sm"
           >
             <option value="Draft">Draft</option>
             <option value="Active">Active</option>
@@ -198,14 +199,14 @@ export default function CaseDetailsPage() {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => setUploadInboxOpen(true)}
-            className="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-dark-900 font-bold text-xs border-2 border-dark-900 shadow-editorial-sm flex items-center gap-1.5"
+            className="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-dark-900 font-bold text-xs border border-black/10 shadow-editorial-sm flex items-center gap-1.5"
           >
             <Plus className="w-3.5 h-3.5 text-dark-900" /> Evidence Inbox
           </button>
 
           <button
             onClick={handleDownloadPDF}
-            className="px-4 py-2 rounded-xl bg-dark-900 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider shadow-editorial-sm transition-all border-2 border-dark-900 flex items-center gap-1.5 hover:-translate-y-0.5"
+            className="px-4 py-2 rounded-xl bg-dark-900 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider shadow-editorial-sm transition-all border border-black/10 flex items-center gap-1.5 hover:-translate-y-0.5"
           >
             <Download className="w-3.5 h-3.5 text-electric-lime" /> Export Case Dossier (PDF)
           </button>
@@ -215,6 +216,7 @@ export default function CaseDetailsPage() {
       {/* Tabs Navigation */}
       <div className="flex items-center gap-2 border-b-2 border-dark-900 overflow-x-auto pb-px">
         {[
+          { id: 'self_serve', label: 'Get It Back' },
           { id: 'overview', label: 'Overview & Readiness' },
           { id: 'what_happened', label: 'What Happened?' },
           { id: 'evidence_graph', label: 'Evidence Graph' },
@@ -240,6 +242,7 @@ export default function CaseDetailsPage() {
         })}
       </div>
 
+      {activeTab === 'self_serve' && <SelfServePanel claim={claim} caseId={claim.id} onChanged={fetchCase} />}
       {/* TAB 1: Overview & Readiness */}
       {activeTab === 'overview' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -252,7 +255,7 @@ export default function CaseDetailsPage() {
             <CaseReadinessCard readiness={readiness} />
 
             {platform && (
-              <div className="rounded-3xl border-2 border-dark-900 bg-white p-6 shadow-editorial space-y-3 text-xs">
+              <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-6 shadow-editorial space-y-3 text-xs">
                 <div className="flex items-center gap-2 font-black text-dark-900 text-sm">
                   <Building className="w-4 h-4 text-electric-indigo" />
                   <span>{platform.name} Grievance Desk</span>
@@ -284,7 +287,7 @@ export default function CaseDetailsPage() {
 
       {/* TAB 4: General Timeline */}
       {activeTab === 'timeline' && (
-        <div className="rounded-3xl border-2 border-dark-900 bg-white p-6 sm:p-8 shadow-editorial">
+        <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-6 sm:p-8 shadow-editorial">
           <Timeline
             events={claim.timeline || []}
             caseId={claim.id}
@@ -304,7 +307,7 @@ export default function CaseDetailsPage() {
       {/* TAB 6: Evidence Inbox & Vault */}
       {activeTab === 'evidence_inbox' && (
         <div className="space-y-6">
-          <div className="rounded-3xl border-2 border-dark-900 bg-white p-6 sm:p-8 shadow-editorial space-y-4">
+          <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-6 sm:p-8 shadow-editorial space-y-4">
             <h3 className="text-base font-black text-dark-900 uppercase tracking-wider">
               Evidence Inbox // Add Documents to Case
             </h3>

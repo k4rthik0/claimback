@@ -38,7 +38,7 @@ export default function LoginPage() {
         <p className="text-xs text-slate-500">Sign in to continue managing your claims</p>
       </div>
 
-      <div className="rounded-3xl border-2 border-dark-900 bg-white p-7 shadow-editorial space-y-4">
+      <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-7 shadow-editorial space-y-4">
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           <div>
             <label className="block font-bold text-dark-900 mb-1">Email Address</label>
@@ -48,7 +48,7 @@ export default function LoginPage() {
               placeholder="name@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border-2 border-dark-900 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-dark-900"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-black/10 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-dark-900"
             />
           </div>
 
@@ -65,14 +65,14 @@ export default function LoginPage() {
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border-2 border-dark-900 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-dark-900"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-black/10 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-dark-900"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-dark-900 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider border-2 border-dark-900 shadow-editorial-sm transition-all flex items-center justify-center gap-1.5"
+            className="w-full py-3 rounded-xl bg-dark-900 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider border border-black/10 shadow-editorial-sm transition-all flex items-center justify-center gap-1.5"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Continue →'}
           </button>
@@ -91,7 +91,7 @@ export default function LoginPage() {
             loginDemo();
             router.push('/dashboard');
           }}
-          className="w-full py-2.5 rounded-xl bg-electric-limeGlow hover:bg-electric-limeLight text-dark-900 font-bold text-xs border-2 border-dark-900 shadow-editorial-sm transition-all flex items-center justify-center gap-1.5"
+          className="w-full py-2.5 rounded-xl bg-electric-limeGlow hover:bg-electric-limeLight text-dark-900 font-bold text-xs border border-black/10 shadow-editorial-sm transition-all flex items-center justify-center gap-1.5"
         >
           <Sparkles className="w-4 h-4 text-dark-900" /> Continue with Demo Account
         </button>

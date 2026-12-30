@@ -16,7 +16,7 @@ export default function TermsPage() {
         </p>
       </div>
 
-      <div className="rounded-3xl border-2 border-dark-900 bg-white p-7 shadow-editorial space-y-5 text-slate-700 leading-relaxed font-medium">
+      <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-7 shadow-editorial space-y-5 text-slate-700 leading-relaxed font-medium">
         <div>
           <h2 className="text-base font-black text-dark-900">1. Nature of the Service</h2>
           <p className="mt-1">

@@ -28,7 +28,7 @@ export default function AdminPage() {
       </div>
 
       {/* Platform Table */}
-      <div className="rounded-3xl border-2 border-dark-900 bg-white overflow-hidden shadow-editorial-lg">
+      <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md overflow-hidden shadow-editorial-lg">
         <div className="p-5 bg-slate-100 border-b-2 border-dark-900 flex items-center justify-between">
           <h3 className="font-black text-dark-900 text-sm sm:text-base">Verified E-Commerce Platforms ({platforms.length})</h3>
         </div>

@@ -20,7 +20,7 @@ interface CaseBriefProps {
 
 export default function CaseBrief({ brief, onGenerateFollowup }: CaseBriefProps) {
   return (
-    <div className="rounded-3xl border-2 border-dark-900 bg-white p-6 sm:p-8 shadow-editorial-lg space-y-6 text-dark-900">
+    <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-6 sm:p-8 shadow-editorial-lg space-y-6 text-dark-900">
       {/* Top Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b-2 border-slate-100">
         <div className="space-y-1">
@@ -47,7 +47,7 @@ export default function CaseBrief({ brief, onGenerateFollowup }: CaseBriefProps)
 
       {/* Grid: In One Sentence & Current Status */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        <div className="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-1">
+        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
           <span className="font-mono text-[10px] font-bold uppercase text-slate-500 block">
             IN ONE SENTENCE
           </span>
@@ -56,7 +56,7 @@ export default function CaseBrief({ brief, onGenerateFollowup }: CaseBriefProps)
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-1">
+        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
           <span className="font-mono text-[10px] font-bold uppercase text-slate-500 block">
             CURRENT STATUS
           </span>
@@ -104,7 +104,7 @@ export default function CaseBrief({ brief, onGenerateFollowup }: CaseBriefProps)
       </div>
 
       {/* Recommended Next Step Banner */}
-      <div className="rounded-2xl bg-dark-900 text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-2 border-dark-900 shadow-editorial">
+      <div className="rounded-2xl bg-dark-900 text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-black/10 shadow-editorial">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-electric-lime font-mono text-[10px] font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
@@ -121,7 +121,7 @@ export default function CaseBrief({ brief, onGenerateFollowup }: CaseBriefProps)
         {onGenerateFollowup && (
           <button
             onClick={onGenerateFollowup}
-            className="px-5 py-2.5 rounded-xl bg-electric-lime hover:bg-electric-limeLight text-dark-900 font-black text-xs uppercase tracking-wider border-2 border-dark-900 shadow-editorial-sm shrink-0 flex items-center justify-center gap-1.5 transition-all"
+            className="px-5 py-2.5 rounded-xl bg-electric-lime hover:bg-electric-limeLight text-dark-900 font-black text-xs uppercase tracking-wider border border-black/10 shadow-editorial-sm shrink-0 flex items-center justify-center gap-1.5 transition-all"
           >
             GENERATE FOLLOW-UP <ArrowRight className="w-3.5 h-3.5" />
           </button>

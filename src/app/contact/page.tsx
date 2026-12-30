@@ -33,7 +33,7 @@ export default function ContactPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
         {/* Contact Info */}
-        <div className="rounded-3xl border-2 border-dark-900 bg-white p-6 shadow-editorial space-y-4 text-xs text-slate-700">
+        <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-6 shadow-editorial space-y-4 text-xs text-slate-700">
           <h3 className="font-black text-dark-900 text-xs uppercase tracking-wider">Help Desk</h3>
           <div className="space-y-4">
             <div className="flex items-start gap-3">
@@ -61,7 +61,7 @@ export default function ContactPage() {
         </div>
 
         {/* Form */}
-        <div className="md:col-span-2 rounded-3xl border-2 border-dark-900 bg-white p-7 shadow-editorial">
+        <div className="md:col-span-2 rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-7 shadow-editorial">
           {submitted ? (
             <div className="py-12 text-center space-y-3">
               <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto stroke-[2.5]" />
@@ -80,7 +80,7 @@ export default function ContactPage() {
                   placeholder="Aarav Sharma"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border-2 border-dark-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-dark-900 font-medium"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-black/10 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-dark-900 font-medium"
                 />
               </div>
 
@@ -92,7 +92,7 @@ export default function ContactPage() {
                   placeholder="aarav@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border-2 border-dark-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-dark-900 font-medium"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-black/10 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-dark-900 font-medium"
                 />
               </div>
 
@@ -104,13 +104,13 @@ export default function ContactPage() {
                   placeholder="Describe your inquiry or case reference..."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full p-3.5 rounded-xl border-2 border-dark-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-dark-900 font-medium"
+                  className="w-full p-3.5 rounded-xl border border-black/10 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-dark-900 font-medium"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl bg-dark-900 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider border-2 border-dark-900 shadow-editorial-sm transition-all flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-xl bg-dark-900 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider border border-black/10 shadow-editorial-sm transition-all flex items-center justify-center gap-2"
               >
                 <Send className="w-4 h-4 text-electric-lime" /> Send Message
               </button>

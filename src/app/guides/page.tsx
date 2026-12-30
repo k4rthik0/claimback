@@ -25,7 +25,7 @@ export default function GuidesPage() {
           <Link
             key={guide.slug}
             href={`/guides/${guide.slug}`}
-            className="group rounded-3xl border-2 border-dark-900 bg-white p-6 shadow-editorial hover:shadow-editorial-lg hover:-translate-y-1 transition-all flex flex-col justify-between space-y-4"
+            className="group rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-6 shadow-editorial hover:shadow-editorial-lg hover:-translate-y-1 transition-all flex flex-col justify-between space-y-4"
           >
             <div className="space-y-2.5">
               <div className="flex items-center justify-between text-xs">

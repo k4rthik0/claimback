@@ -30,7 +30,7 @@ export default function PricingPage() {
       {/* Pricing Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch text-left">
         {/* FREE */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 hover:border-slate-300 transition-all flex flex-col justify-between space-y-8 shadow-xs">
+        <div className="rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-md p-8 hover:border-slate-300 transition-all flex flex-col justify-between space-y-8 shadow-xs">
           <div className="space-y-4">
             <div>
               <span className="text-xs font-semibold uppercase text-slate-500 block">STARTER</span>
@@ -55,7 +55,7 @@ export default function PricingPage() {
         </div>
 
         {/* CLAIM PACK (Standard ₹99) */}
-        <div className="rounded-2xl border-2 border-blue-600 bg-white p-8 relative flex flex-col justify-between space-y-8 shadow-md">
+        <div className="rounded-2xl border-2 border-blue-600 bg-white/70 backdrop-blur-md p-8 relative flex flex-col justify-between space-y-8 shadow-md">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
@@ -88,7 +88,7 @@ export default function PricingPage() {
         </div>
 
         {/* POWER PACK (₹299) */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 hover:border-slate-300 transition-all flex flex-col justify-between space-y-8 shadow-xs">
+        <div className="rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-md p-8 hover:border-slate-300 transition-all flex flex-col justify-between space-y-8 shadow-xs">
           <div className="space-y-4">
             <div>
               <span className="text-xs font-semibold uppercase text-slate-500 block">MULTI-CASE</span>

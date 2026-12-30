@@ -65,7 +65,7 @@ export default function GuideDetailPage() {
       </div>
 
       {/* Problem Explanation */}
-      <div className="rounded-3xl border-2 border-dark-900 bg-white p-7 shadow-editorial space-y-4">
+      <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-7 shadow-editorial space-y-4">
         <h2 className="text-lg font-black text-dark-900">Understanding the Problem</h2>
         <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
           {guide.problemExplanation}
@@ -88,7 +88,7 @@ export default function GuideDetailPage() {
         <h2 className="text-xl font-black text-dark-900">Step-by-Step Resolution Action Plan</h2>
         <div className="space-y-3.5">
           {guide.stepByStepAction.map((step) => (
-            <div key={step.step} className="rounded-2xl border-2 border-dark-900 bg-white p-5 shadow-editorial space-y-2 text-xs">
+            <div key={step.step} className="rounded-2xl border border-black/10 bg-white/70 backdrop-blur-md p-5 shadow-editorial space-y-2 text-xs">
               <div className="flex items-center gap-2.5">
                 <span className="w-6 h-6 rounded-lg bg-electric-limeGlow border border-dark-900 text-dark-900 font-black text-xs flex items-center justify-center font-mono">
                   {step.step}
@@ -109,7 +109,7 @@ export default function GuideDetailPage() {
       </div>
 
       {/* Evidence Checklist */}
-      <div className="rounded-3xl border-2 border-dark-900 bg-white p-7 shadow-editorial space-y-4 text-xs">
+      <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-7 shadow-editorial space-y-4 text-xs">
         <h2 className="text-lg font-black text-dark-900">Required Evidence Checklist</h2>
         <div className="space-y-2.5">
           {guide.evidenceChecklist.map((item, idx) => (
@@ -132,14 +132,14 @@ export default function GuideDetailPage() {
       </div>
 
       {/* Official References */}
-      <div className="rounded-3xl border-2 border-dark-900 bg-slate-50 p-6 space-y-3 text-xs">
+      <div className="rounded-3xl border border-black/10 bg-slate-50 p-6 space-y-3 text-xs">
         <div className="flex items-center gap-2 font-black text-dark-900 text-sm">
           <ShieldCheck className="w-5 h-5 text-electric-indigo" />
           <span>Statutory Authorities & Portals</span>
         </div>
         <div className="space-y-2">
           {guide.officialReferences.map((ref, idx) => (
-            <div key={idx} className="p-3.5 rounded-xl bg-white border-2 border-slate-200 space-y-1">
+            <div key={idx} className="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
               <a
                 href={ref.url}
                 target="_blank"
@@ -156,7 +156,7 @@ export default function GuideDetailPage() {
       </div>
 
       {/* CTA Box */}
-      <div className="rounded-3xl border-2 border-dark-900 bg-dark-900 text-white p-8 text-center space-y-4 shadow-editorial-lg">
+      <div className="rounded-3xl border border-black/10 bg-dark-900 text-white p-8 text-center space-y-4 shadow-editorial-lg">
         <h2 className="text-lg sm:text-xl font-black text-white">
           Facing this exact dispute?
         </h2>
@@ -166,7 +166,7 @@ export default function GuideDetailPage() {
         <div className="pt-1">
           <Link
             href="/start-claim"
-            className="inline-flex items-center gap-1.5 px-6 py-3 rounded-xl bg-electric-lime hover:bg-electric-limeLight text-dark-900 font-black text-xs uppercase tracking-wider border-2 border-dark-900 shadow-editorial transition-all"
+            className="inline-flex items-center gap-1.5 px-6 py-3 rounded-xl bg-electric-lime hover:bg-electric-limeLight text-dark-900 font-black text-xs uppercase tracking-wider border border-black/10 shadow-editorial transition-all"
           >
             START A CASE <ArrowRight className="w-4 h-4" />
           </Link>

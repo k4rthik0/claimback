@@ -59,10 +59,10 @@ export default function EvidenceCard({ evidence, onDelete }: EvidenceCardProps) 
   };
 
   return (
-    <div className="rounded-3xl border-2 border-dark-900 bg-white p-5 shadow-editorial hover:-translate-y-0.5 transition-all text-dark-900 space-y-3">
+    <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-5 shadow-editorial hover:-translate-y-0.5 transition-all text-dark-900 space-y-3">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-slate-100 border-2 border-dark-900 flex items-center justify-center text-dark-900 shrink-0 shadow-editorial-sm">
+          <div className="w-10 h-10 rounded-2xl bg-slate-100 border border-black/10 flex items-center justify-center text-dark-900 shrink-0 shadow-editorial-sm">
             {isImage ? <ImageIcon className="w-5 h-5 text-electric-indigo" /> : <FileText className="w-5 h-5 text-dark-900" />}
           </div>
           <div>

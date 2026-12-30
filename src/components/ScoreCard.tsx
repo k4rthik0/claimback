@@ -22,7 +22,7 @@ export default function ScoreCard({ score, breakdown, compact = false }: ScoreCa
   };
 
   return (
-    <div className={`rounded-2xl border-2 border-dark-900 bg-white p-5 shadow-editorial ${compact ? '' : 'space-y-4'}`}>
+    <div className={`rounded-2xl border border-black/10 bg-white/70 backdrop-blur-md p-5 shadow-editorial ${compact ? '' : 'space-y-4'}`}>
       <div className="flex items-center justify-between">
         <div>
           <div className="flex items-center gap-1.5">

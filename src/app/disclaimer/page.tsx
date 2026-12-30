@@ -17,8 +17,8 @@ export default function DisclaimerPage() {
         </p>
       </div>
 
-      <div className="rounded-3xl border-2 border-dark-900 bg-white p-7 shadow-editorial space-y-5 text-slate-700 leading-relaxed font-medium">
-        <div className="p-4 rounded-2xl bg-amber-100 border-2 border-dark-900 text-dark-900 font-bold text-xs leading-relaxed flex items-start gap-3 shadow-editorial-sm">
+      <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-7 shadow-editorial space-y-5 text-slate-700 leading-relaxed font-medium">
+        <div className="p-4 rounded-2xl bg-amber-100 border border-black/10 text-dark-900 font-bold text-xs leading-relaxed flex items-start gap-3 shadow-editorial-sm">
           <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
           <div>
             <strong>Disputiq is NOT a law firm and is NOT an AI lawyer. </strong>

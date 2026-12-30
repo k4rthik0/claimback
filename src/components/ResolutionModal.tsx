@@ -60,7 +60,7 @@ export default function ResolutionModal({ isOpen, onClose, caseId, claimAmount, 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-900/60 backdrop-blur-xs text-dark-900">
-      <div className="bg-white rounded-3xl border-2 border-dark-900 max-w-lg w-full p-7 shadow-editorial-lg space-y-5">
+      <div className="bg-white/70 backdrop-blur-md rounded-3xl border border-black/10 max-w-lg w-full p-7 shadow-editorial-lg space-y-5">
         <div className="flex items-center justify-between pb-3 border-b-2 border-slate-100">
           <div className="flex items-center gap-2">
             <span className="p-1.5 rounded-xl bg-electric-limeGlow border border-dark-900 text-dark-900">
@@ -82,7 +82,7 @@ export default function ResolutionModal({ isOpen, onClose, caseId, claimAmount, 
             <select
               value={resolutionType}
               onChange={(e) => setResolutionType(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border-2 border-dark-900 font-bold bg-white text-xs focus:outline-none focus:ring-2 focus:ring-dark-900"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-black/10 font-bold bg-white text-xs focus:outline-none focus:ring-2 focus:ring-dark-900"
             >
               <option value="full_refund">Full Monetary Refund (100%)</option>
               <option value="partial_refund">Partial Refund / Goodwill Credit</option>
@@ -99,7 +99,7 @@ export default function ResolutionModal({ isOpen, onClose, caseId, claimAmount, 
                 type="number"
                 value={refundAmount}
                 onChange={(e) => setRefundAmount(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border-2 border-dark-900 font-mono text-xs font-bold focus:outline-none focus:ring-2 focus:ring-dark-900"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-black/10 font-mono text-xs font-bold focus:outline-none focus:ring-2 focus:ring-dark-900"
               />
             </div>
             <div>
@@ -128,7 +128,7 @@ export default function ResolutionModal({ isOpen, onClose, caseId, claimAmount, 
           </div>
 
           {hasProof && (
-            <div className="p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-2">
+            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
               <label className="block font-bold text-dark-900 text-[11px]">
                 Bank Reference / UPI UTR Number (Optional but recommended)
               </label>
@@ -137,7 +137,7 @@ export default function ResolutionModal({ isOpen, onClose, caseId, claimAmount, 
                 placeholder="e.g. 622419284102 or Axis Bank Ref #4928"
                 value={refundUtr}
                 onChange={(e) => setRefundUtr(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl border-2 border-dark-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-dark-900 bg-white"
+                className="w-full px-3.5 py-2 rounded-xl border border-black/10 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-dark-900 bg-white"
               />
               <p className="text-[10px] text-slate-500 font-medium">
                 Supplying a bank transaction ID validates this as <strong>RESOLUTION VERIFIED</strong> on your dossier.
@@ -152,7 +152,7 @@ export default function ResolutionModal({ isOpen, onClose, caseId, claimAmount, 
               placeholder="e.g. Refund of ₹4,999 credited to Axis Bank account on 22 Aug..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full p-3 rounded-xl border-2 border-dark-900 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-dark-900 bg-white"
+              className="w-full p-3 rounded-xl border border-black/10 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-dark-900 bg-white"
             />
           </div>
 
@@ -167,7 +167,7 @@ export default function ResolutionModal({ isOpen, onClose, caseId, claimAmount, 
             <button
               type="submit"
               disabled={loading}
-              className="px-5 py-2.5 rounded-xl bg-dark-900 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider border-2 border-dark-900 shadow-editorial-sm transition-all flex items-center gap-1.5"
+              className="px-5 py-2.5 rounded-xl bg-dark-900 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider border border-black/10 shadow-editorial-sm transition-all flex items-center gap-1.5"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4 text-electric-lime" />}
               Save Resolution Record

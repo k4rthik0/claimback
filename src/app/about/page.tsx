@@ -17,7 +17,7 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <div className="rounded-3xl border-2 border-dark-900 bg-white p-7 shadow-editorial space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+      <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-7 shadow-editorial space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
         <h2 className="text-lg font-black text-dark-900">Why Disputiq Exists</h2>
         <p>
           India&apos;s digital commerce market handles tens of millions of packages every single day. When an order goes wrong, consumers are forced through rigid chatbot decision trees, repetitive verification questions, and passing of blame between platforms, sellers, and courier providers.
@@ -31,17 +31,17 @@ export default function AboutPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-        <div className="p-5 rounded-2xl bg-white border-2 border-dark-900 shadow-editorial space-y-2">
+        <div className="p-5 rounded-2xl bg-white/70 backdrop-blur-md border border-black/10 shadow-editorial space-y-2">
           <Scale className="w-5 h-5 text-electric-indigo" />
           <h3 className="font-black text-dark-900 text-sm">Consumer Focus</h3>
           <p className="text-slate-600 leading-relaxed font-medium">Built exclusively for consumer rights and transparent dispute resolution.</p>
         </div>
-        <div className="p-5 rounded-2xl bg-white border-2 border-dark-900 shadow-editorial space-y-2">
+        <div className="p-5 rounded-2xl bg-white/70 backdrop-blur-md border border-black/10 shadow-editorial space-y-2">
           <ShieldCheck className="w-5 h-5 text-electric-indigo" />
           <h3 className="font-black text-dark-900 text-sm">Statutory Grounding</h3>
           <p className="text-slate-600 leading-relaxed font-medium">Referencing actual Indian consumer protection frameworks without fabricating laws.</p>
         </div>
-        <div className="p-5 rounded-2xl bg-white border-2 border-dark-900 shadow-editorial space-y-2">
+        <div className="p-5 rounded-2xl bg-white/70 backdrop-blur-md border border-black/10 shadow-editorial space-y-2">
           <HeartHandshake className="w-5 h-5 text-electric-indigo" />
           <h3 className="font-black text-dark-900 text-sm">Factual & Professional</h3>
           <p className="text-slate-600 leading-relaxed font-medium">No aggressive threats. Objective facts and structured evidence.</p>

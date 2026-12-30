@@ -18,7 +18,7 @@ export default function CaseCard({ claim }: CaseCardProps) {
   return (
     <Link
       href={`/cases/${claim.id}`}
-      className="group block rounded-2xl border-2 border-dark-900 bg-white p-5 shadow-editorial hover:shadow-editorial-lg hover:-translate-y-1 transition-all duration-200"
+      className="group block rounded-2xl border border-black/10 bg-white/70 backdrop-blur-md p-5 shadow-editorial hover:shadow-editorial-lg hover:-translate-y-1 transition-all duration-200"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1">

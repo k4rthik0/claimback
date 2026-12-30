@@ -76,7 +76,7 @@ export default function ComplaintPreview({ drafts, caseId, onDispatched }: Compl
   ];
 
   return (
-    <div className="rounded-2xl border-2 border-dark-900 bg-white shadow-editorial overflow-hidden">
+    <div className="rounded-2xl border border-black/10 bg-white/70 backdrop-blur-md shadow-editorial overflow-hidden">
       {/* Tab Header */}
       <div className="border-b-2 border-dark-900 bg-slate-100 p-2.5 flex items-center gap-2 overflow-x-auto">
         {tabs.map(tab => {
@@ -131,7 +131,7 @@ export default function ComplaintPreview({ drafts, caseId, onDispatched }: Compl
 
               <button
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-black text-white bg-dark-900 hover:bg-slate-800 border-2 border-dark-900 shadow-editorial-sm hover:-translate-y-0.5 transition-all"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-black text-white bg-dark-900 hover:bg-slate-800 border border-black/10 shadow-editorial-sm hover:-translate-y-0.5 transition-all"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-electric-lime" /> : <Copy className="w-3.5 h-3.5" />}
                 {copied ? 'Copied' : 'Copy Notice'}
@@ -141,7 +141,7 @@ export default function ComplaintPreview({ drafts, caseId, onDispatched }: Compl
                 <button
                   onClick={handleAutoDispatch}
                   disabled={dispatching}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-black text-dark-900 bg-electric-lime hover:bg-electric-limeLight border-2 border-dark-900 shadow-editorial-sm transition-all"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-black text-dark-900 bg-electric-lime hover:bg-electric-limeLight border border-black/10 shadow-editorial-sm transition-all"
                 >
                   {dispatching ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
                   {dispatching ? 'Dispatching...' : 'Dispatch Notice (Email + SMS)'}
@@ -151,7 +151,7 @@ export default function ComplaintPreview({ drafts, caseId, onDispatched }: Compl
               {currentDraft.recipient.includes('@') && !caseId && (
                 <button
                   onClick={handleOpenEmail}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-dark-900 bg-white border-2 border-dark-900 hover:bg-slate-50 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-dark-900 bg-white border border-black/10 hover:bg-slate-50 transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   Launch Email Client
@@ -162,7 +162,7 @@ export default function ComplaintPreview({ drafts, caseId, onDispatched }: Compl
 
           {/* Statutory Advice note */}
           {selectedType === 'grievance_officer' && (
-            <div className="p-4 rounded-xl bg-electric-limeGlow/60 border-2 border-dark-900 text-dark-900 text-xs leading-relaxed flex items-start gap-2.5">
+            <div className="p-4 rounded-xl bg-electric-limeGlow/60 border border-black/10 text-dark-900 text-xs leading-relaxed flex items-start gap-2.5">
               <ShieldCheck className="w-5 h-5 text-dark-900 shrink-0 mt-0.5" />
               <div>
                 <strong className="font-black">Rule 5(3) Requirement: </strong>
@@ -177,10 +177,10 @@ export default function ComplaintPreview({ drafts, caseId, onDispatched }: Compl
               rows={16}
               value={activeBody}
               onChange={(e) => setCustomBody({ ...customBody, [selectedType]: e.target.value })}
-              className="w-full p-4 rounded-xl border-2 border-dark-900 font-mono text-xs text-dark-900 focus:outline-none focus:ring-2 focus:ring-dark-900 bg-white"
+              className="w-full p-4 rounded-xl border border-black/10 font-mono text-xs text-dark-900 focus:outline-none focus:ring-2 focus:ring-dark-900 bg-white"
             />
           ) : (
-            <div className="p-5 rounded-xl bg-slate-50 border-2 border-slate-200 font-mono text-xs text-dark-900 whitespace-pre-wrap leading-relaxed max-h-[460px] overflow-y-auto">
+            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-dark-900 whitespace-pre-wrap leading-relaxed max-h-[460px] overflow-y-auto">
               {activeBody}
             </div>
           )}

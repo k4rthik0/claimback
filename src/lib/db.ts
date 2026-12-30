@@ -3,12 +3,16 @@ import path from 'path';
 import fs from 'fs';
 import { PLATFORMS_DATA, OFFICIAL_SOURCES } from './platforms-data';
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+// DATABASE_PATH lets Render point SQLite at a persistent disk
+// (e.g. DATABASE_PATH=/var/data/disputiq.db with a disk mounted at /var/data).
+// Without it, data lives in ./data and is lost on redeploy on ephemeral hosts.
+const DB_PATH = process.env.DATABASE_PATH
+  ? path.resolve(process.env.DATABASE_PATH)
+  : path.join(process.cwd(), 'data', 'disputiq.db');
+const DATA_DIR = path.dirname(DB_PATH);
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 }
-
-const DB_PATH = path.join(DATA_DIR, 'disputiq.db');
 
 const globalForDb = global as unknown as { dbInstance: Database.Database };
 
@@ -184,6 +188,22 @@ function initDatabase(db: Database.Database) {
       resource_id TEXT,
       metadata TEXT,
       timestamp TEXT NOT NULL
+    );
+  `);
+
+  // Self-serve upgrade migrations (idempotent)
+  const cols = (db.prepare("PRAGMA table_info(cases)").all() as any[]).map(r=>r.name);
+  for (const [name,def] of [['seller_name','TEXT'],['refund_promised_date','TEXT'],['refund_credited_at','TEXT'],['refund_amount_expected','REAL']] as const) {
+    if (!cols.includes(name)) db.exec(`ALTER TABLE cases ADD COLUMN ${name} ${def}`);
+  }
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS escalation_steps (
+      id TEXT PRIMARY KEY, case_id TEXT NOT NULL, user_id TEXT NOT NULL,
+      step_key TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
+      started_at TEXT, due_at TEXT, completed_at TEXT, notes TEXT,
+      created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+      UNIQUE(case_id, step_key),
+      FOREIGN KEY (case_id) REFERENCES cases(id) ON DELETE CASCADE
     );
   `);
 

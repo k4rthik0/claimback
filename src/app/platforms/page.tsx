@@ -24,7 +24,7 @@ export default function PlatformsPage() {
         {PLATFORMS_DATA.map((platform) => (
           <div
             key={platform.id}
-            className="rounded-3xl border-2 border-dark-900 bg-white p-6 shadow-editorial hover:shadow-editorial-lg hover:-translate-y-1 transition-all flex flex-col justify-between space-y-4"
+            className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-6 shadow-editorial hover:shadow-editorial-lg hover:-translate-y-1 transition-all flex flex-col justify-between space-y-4"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
@@ -75,7 +75,7 @@ export default function PlatformsPage() {
               </a>
               <Link
                 href="/start-claim"
-                className="px-4 py-2 rounded-xl bg-dark-900 hover:bg-slate-800 text-white font-black text-xs uppercase border-2 border-dark-900 shadow-editorial-sm transition-all"
+                className="px-4 py-2 rounded-xl bg-dark-900 hover:bg-slate-800 text-white font-black text-xs uppercase border border-black/10 shadow-editorial-sm transition-all"
               >
                 Start Dispute →
               </Link>

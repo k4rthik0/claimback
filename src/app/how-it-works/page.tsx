@@ -89,7 +89,7 @@ export default function HowItWorksPage() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12 text-dark-900">
       {/* Header */}
       <div className="space-y-3 max-w-3xl text-left">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-electric-limeGlow border-2 border-dark-900 shadow-editorial-sm text-xs font-mono font-bold text-dark-900">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-electric-limeGlow border border-black/10 shadow-editorial-sm text-xs font-mono font-bold text-dark-900">
           <span className="w-2 h-2 rounded-full bg-dark-900 animate-pulse" />
           <span>METHODOLOGY & WORKFLOW</span>
         </div>
@@ -109,9 +109,9 @@ export default function HowItWorksPage() {
         {steps.map((s) => (
           <div
             key={s.num}
-            className="rounded-3xl border-2 border-dark-900 bg-white p-6 sm:p-8 shadow-editorial hover:shadow-editorial-lg hover:-translate-y-0.5 transition-all flex flex-col md:flex-row gap-5 items-start"
+            className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-6 sm:p-8 shadow-editorial hover:shadow-editorial-lg hover:-translate-y-0.5 transition-all flex flex-col md:flex-row gap-5 items-start"
           >
-            <div className="w-12 h-12 rounded-2xl bg-electric-limeGlow border-2 border-dark-900 flex items-center justify-center text-dark-900 shrink-0 font-black text-base font-mono shadow-editorial-sm">
+            <div className="w-12 h-12 rounded-2xl bg-electric-limeGlow border border-black/10 flex items-center justify-center text-dark-900 shrink-0 font-black text-base font-mono shadow-editorial-sm">
               {s.num}
             </div>
 
@@ -130,7 +130,7 @@ export default function HowItWorksPage() {
                 {s.description}
               </p>
 
-              <div className="bg-slate-50 p-4 rounded-2xl border-2 border-slate-200 space-y-1.5 text-xs font-medium">
+              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 text-xs font-medium">
                 <span className="font-bold text-dark-900 block uppercase tracking-wider text-[11px] font-mono">
                   Typical documentation involved:
                 </span>
@@ -149,7 +149,7 @@ export default function HowItWorksPage() {
       </div>
 
       {/* Bottom CTA Box */}
-      <div className="rounded-3xl border-2 border-dark-900 bg-dark-900 text-white p-8 sm:p-12 text-center space-y-4 shadow-editorial-lg">
+      <div className="rounded-3xl border border-black/10 bg-dark-900 text-white p-8 sm:p-12 text-center space-y-4 shadow-editorial-lg">
         <div className="space-y-1">
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-electric-lime block">
             READY TO ORGANIZE YOUR EVIDENCE?
@@ -166,7 +166,7 @@ export default function HowItWorksPage() {
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/start-claim"
-            className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-electric-lime hover:bg-electric-limeLight text-dark-900 font-black text-xs uppercase tracking-wider border-2 border-dark-900 shadow-editorial transition-all flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-electric-lime hover:bg-electric-limeLight text-dark-900 font-black text-xs uppercase tracking-wider border border-black/10 shadow-editorial transition-all flex items-center justify-center gap-2"
           >
             START A CASE <ArrowRight className="w-4 h-4" />
           </Link>

@@ -81,7 +81,7 @@ export default function Timeline({ events, caseId, onEventAdded, onEventDeleted,
         {!readOnly && (
           <button
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-dark-900 bg-white hover:bg-slate-50 rounded-lg border-2 border-dark-900 shadow-editorial-sm transition-all"
+            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-dark-900 bg-white hover:bg-slate-50 rounded-lg border border-black/10 shadow-editorial-sm transition-all"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Event
@@ -100,11 +100,11 @@ export default function Timeline({ events, caseId, onEventAdded, onEventDeleted,
           return (
             <div key={event.id} className="relative group text-xs">
               {/* Bold black square bullet */}
-              <div className={`absolute -left-6 top-1.5 w-3.5 h-3.5 border-2 border-dark-900 ${
+              <div className={`absolute -left-6 top-1.5 w-3.5 h-3.5 border border-black/10 ${
                 event.is_milestone ? 'bg-electric-lime' : 'bg-white'
               }`} />
 
-              <div className="rounded-xl border-2 border-dark-900 bg-white p-4 shadow-editorial hover:-translate-y-0.5 transition-all">
+              <div className="rounded-xl border border-black/10 bg-white p-4 shadow-editorial hover:-translate-y-0.5 transition-all">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <span className="font-mono font-bold text-dark-900">{dateFormatted}</span>
@@ -136,7 +136,7 @@ export default function Timeline({ events, caseId, onEventAdded, onEventDeleted,
       {/* Add Event Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-900/40 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl border-2 border-dark-900 max-w-md w-full p-6 shadow-editorial-lg space-y-4">
+          <div className="bg-white/70 backdrop-blur-md rounded-2xl border border-black/10 max-w-md w-full p-6 shadow-editorial-lg space-y-4">
             <div className="flex items-center justify-between pb-2 border-b-2 border-slate-100">
               <h3 className="font-black text-dark-900 text-sm">Add Timeline Event</h3>
               <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-dark-900">
@@ -153,7 +153,7 @@ export default function Timeline({ events, caseId, onEventAdded, onEventDeleted,
                   placeholder="e.g. Doorstep Pickup Completed"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3 py-2 border-2 border-dark-900 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-dark-900"
+                  className="w-full px-3 py-2 border border-black/10 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-dark-900"
                 />
               </div>
 
@@ -165,7 +165,7 @@ export default function Timeline({ events, caseId, onEventAdded, onEventDeleted,
                     required
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
-                    className="w-full px-3 py-2 border-2 border-dark-900 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-dark-900"
+                    className="w-full px-3 py-2 border border-black/10 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-dark-900"
                   />
                 </div>
                 <div>
@@ -173,7 +173,7 @@ export default function Timeline({ events, caseId, onEventAdded, onEventDeleted,
                   <select
                     value={eventType}
                     onChange={(e) => setEventType(e.target.value)}
-                    className="w-full px-3 py-2 border-2 border-dark-900 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-dark-900 bg-white"
+                    className="w-full px-3 py-2 border border-black/10 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-dark-900 bg-white"
                   >
                     <option value="followup">Support Follow-up</option>
                     <option value="pickup">Courier Pickup</option>
@@ -193,7 +193,7 @@ export default function Timeline({ events, caseId, onEventAdded, onEventDeleted,
                   placeholder="Briefly describe what took place and who you spoke with..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3 py-2 border-2 border-dark-900 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-dark-900"
+                  className="w-full px-3 py-2 border border-black/10 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-dark-900"
                 />
               </div>
 
@@ -208,7 +208,7 @@ export default function Timeline({ events, caseId, onEventAdded, onEventDeleted,
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-4 py-2 rounded-lg bg-dark-900 hover:bg-slate-800 text-white font-black text-xs border-2 border-dark-900 shadow-editorial-sm"
+                  className="px-4 py-2 rounded-lg bg-dark-900 hover:bg-slate-800 text-white font-black text-xs border border-black/10 shadow-editorial-sm"
                 >
                   {loading ? 'Saving...' : 'Save Milestone'}
                 </button>

@@ -256,3 +256,18 @@ To test the end-to-end consumer workflow:
 ## 📄 License
 
 © 2026 Disputiq Technologies India. All rights reserved.
+
+## Deployment (Render)
+
+- Build: `npm install && npm run build` · Start: `npm start`
+- Attach a Render persistent disk (e.g. mount path `/var/data`) and set
+  `DATABASE_PATH=/var/data/disputiq.db`. Without a disk, SQLite data is
+  lost on every redeploy/restart on Render's ephemeral filesystem.
+- Custom domain: point GoDaddy DNS A `@` to Render's IP and CNAME `www`
+  to the apex, then add both domains in the Render service settings.
+
+## Self-serve tools
+- Escalation ladder per case (support → grievance officer 48h → NCH 1915 → e-Jagriti) with ready drafts, deadlines and reminders: case page, "Get It Back" tab.
+- Refund tracker (promised date, overdue state, mark credited), missing-proof checklist, bank/UPI chargeback draft, anonymised group counts, deadline reminders.
+- Platform playbooks at `/playbooks`; seller scam checker at `/tools/scam-checker`.
+- Disputiq is a documentation/self-help tool, not a law firm; no legal advice or guaranteed outcomes.

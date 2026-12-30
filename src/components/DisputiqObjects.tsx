@@ -17,7 +17,7 @@ import {
 export function DisputiqPaymentObject({ className = '' }: { className?: string }) {
   return (
     <div
-      className={`rounded-2xl border-2 border-dark-900 bg-white p-4 shadow-editorial transition-transform hover:scale-105 duration-200 select-none ${className}`}
+      className={`rounded-2xl border border-black/10 bg-white/70 backdrop-blur-md p-4 shadow-editorial transition-transform hover:scale-105 duration-200 select-none ${className}`}
     >
       <div className="flex items-center justify-between gap-3 text-xs mb-2">
         <div className="flex items-center gap-1.5 font-black text-dark-900">
@@ -46,7 +46,7 @@ export function DisputiqPaymentObject({ className = '' }: { className?: string }
 export function DisputiqOrderObject({ className = '' }: { className?: string }) {
   return (
     <div
-      className={`rounded-2xl border-2 border-dark-900 bg-white p-4 shadow-editorial transition-transform hover:scale-105 duration-200 select-none ${className}`}
+      className={`rounded-2xl border border-black/10 bg-white/70 backdrop-blur-md p-4 shadow-editorial transition-transform hover:scale-105 duration-200 select-none ${className}`}
     >
       <div className="flex items-center justify-between gap-3 text-xs mb-1.5">
         <span className="font-mono text-xs font-bold text-slate-500">ORDER #CB-4821</span>
@@ -69,7 +69,7 @@ export function DisputiqOrderObject({ className = '' }: { className?: string }) 
 export function DisputiqEvidenceObject({ className = '' }: { className?: string }) {
   return (
     <div
-      className={`rounded-2xl border-2 border-dark-900 bg-white p-4 shadow-editorial-lime transition-transform hover:scale-105 duration-200 select-none ${className}`}
+      className={`rounded-2xl border border-black/10 bg-white/70 backdrop-blur-md p-4 shadow-editorial-lime transition-transform hover:scale-105 duration-200 select-none ${className}`}
     >
       <div className="flex items-center justify-between text-xs mb-2 font-black text-dark-900">
         <span className="flex items-center gap-1.5">
@@ -102,7 +102,7 @@ export function DisputiqEvidenceObject({ className = '' }: { className?: string 
 export function DisputiqTimelineObject({ className = '' }: { className?: string }) {
   return (
     <div
-      className={`rounded-2xl border-2 border-dark-900 bg-white p-4 shadow-editorial transition-transform hover:scale-105 duration-200 select-none ${className}`}
+      className={`rounded-2xl border border-black/10 bg-white/70 backdrop-blur-md p-4 shadow-editorial transition-transform hover:scale-105 duration-200 select-none ${className}`}
     >
       <div className="flex items-center justify-between text-xs mb-2 font-black text-dark-900">
         <span className="flex items-center gap-1.5">
@@ -139,7 +139,7 @@ export function DisputiqTimelineObject({ className = '' }: { className?: string 
 export function DisputiqActionObject({ className = '' }: { className?: string }) {
   return (
     <div
-      className={`rounded-2xl border-2 border-dark-900 bg-gradient-to-br from-dark-950 to-dark-900 text-white p-4 shadow-editorial-violet transition-transform hover:scale-105 duration-200 select-none ${className}`}
+      className={`rounded-2xl border border-black/10 bg-gradient-to-br from-dark-950 to-dark-900 text-white p-4 shadow-editorial-violet transition-transform hover:scale-105 duration-200 select-none ${className}`}
     >
       <div className="flex items-center justify-between text-[11px] font-mono text-electric-limeLight font-bold mb-1.5">
         <span>NEXT ACTION</span>
@@ -161,7 +161,7 @@ export function DisputiqActionObject({ className = '' }: { className?: string })
 export function DisputiqCaseObject({ className = '' }: { className?: string }) {
   return (
     <div
-      className={`rounded-2xl border-2 border-dark-900 bg-electric-limeGlow p-4 shadow-editorial transition-transform hover:scale-105 duration-200 select-none ${className}`}
+      className={`rounded-2xl border border-black/10 bg-electric-limeGlow p-4 shadow-editorial transition-transform hover:scale-105 duration-200 select-none ${className}`}
     >
       <div className="flex items-center justify-between gap-3 text-xs mb-1 font-bold text-dark-900">
         <span className="flex items-center gap-1.5 font-black text-sm">

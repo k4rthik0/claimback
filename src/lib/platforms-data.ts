@@ -5,7 +5,7 @@ export const PLATFORMS_DATA: Platform[] = [
     id: 'plat_amazon_in',
     slug: 'amazon-india',
     name: 'Amazon India',
-    logo: '🛍️',
+    logo: 'A',
     category: 'ecommerce',
     support_url: 'https://www.amazon.in/gp/help/customer/display.html',
     grievance_information: {
@@ -24,7 +24,7 @@ export const PLATFORMS_DATA: Platform[] = [
     id: 'plat_flipkart',
     slug: 'flipkart',
     name: 'Flipkart',
-    logo: '🛒',
+    logo: 'F',
     category: 'ecommerce',
     support_url: 'https://www.flipkart.com/helpcentre',
     grievance_information: {
@@ -43,7 +43,7 @@ export const PLATFORMS_DATA: Platform[] = [
     id: 'plat_meesho',
     slug: 'meesho',
     name: 'Meesho',
-    logo: '📦',
+    logo: 'M',
     category: 'ecommerce',
     support_url: 'https://www.meesho.com/contact-us',
     grievance_information: {
@@ -62,7 +62,7 @@ export const PLATFORMS_DATA: Platform[] = [
     id: 'plat_myntra',
     slug: 'myntra',
     name: 'Myntra',
-    logo: '👗',
+    logo: 'M',
     category: 'ecommerce',
     support_url: 'https://www.myntra.com/contactus',
     grievance_information: {
@@ -81,7 +81,7 @@ export const PLATFORMS_DATA: Platform[] = [
     id: 'plat_swiggy',
     slug: 'swiggy',
     name: 'Swiggy',
-    logo: '🍲',
+    logo: 'S',
     category: 'food_delivery',
     support_url: 'https://www.swiggy.com/support',
     grievance_information: {
@@ -100,7 +100,7 @@ export const PLATFORMS_DATA: Platform[] = [
     id: 'plat_zomato',
     slug: 'zomato',
     name: 'Zomato',
-    logo: '🍕',
+    logo: 'Z',
     category: 'food_delivery',
     support_url: 'https://www.zomato.com/contact',
     grievance_information: {
@@ -119,7 +119,7 @@ export const PLATFORMS_DATA: Platform[] = [
     id: 'plat_blinkit',
     slug: 'blinkit',
     name: 'Blinkit',
-    logo: '⚡',
+    logo: 'B',
     category: 'quick_commerce',
     support_url: 'https://blinkit.com/contact-us',
     grievance_information: {
@@ -138,7 +138,7 @@ export const PLATFORMS_DATA: Platform[] = [
     id: 'plat_zepto',
     slug: 'zepto',
     name: 'Zepto',
-    logo: '🥕',
+    logo: 'Z',
     category: 'quick_commerce',
     support_url: 'https://www.zeptonow.com/support',
     grievance_information: {

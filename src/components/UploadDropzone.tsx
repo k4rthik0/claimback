@@ -163,7 +163,7 @@ export default function UploadDropzone({ onFilesProcessed, caseId, existingFiles
         />
 
         <div className="max-w-md mx-auto space-y-3">
-          <div className="w-12 h-12 rounded-2xl bg-white border-2 border-dark-900 flex items-center justify-center mx-auto text-dark-900 shadow-editorial-sm">
+          <div className="w-12 h-12 rounded-2xl bg-white/70 backdrop-blur-md border border-black/10 flex items-center justify-center mx-auto text-dark-900 shadow-editorial-sm">
             {processing ? (
               <Loader2 className="w-6 h-6 animate-spin text-dark-900" />
             ) : (
@@ -188,7 +188,7 @@ export default function UploadDropzone({ onFilesProcessed, caseId, existingFiles
 
       {/* Files Status Summary Bar */}
       {files.length > 0 && (
-        <div className="p-4 rounded-2xl bg-white border-2 border-dark-900 shadow-editorial-sm space-y-3 text-xs">
+        <div className="p-4 rounded-2xl bg-white/70 backdrop-blur-md border border-black/10 shadow-editorial-sm space-y-3 text-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-100">
             <span className="font-black text-dark-900 uppercase tracking-wider text-xs">
               FILES RECEIVED // {files.length} ITEMS
