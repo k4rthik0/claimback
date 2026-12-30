@@ -13,20 +13,20 @@ export default function AboutPage() {
           Empowering Indian consumers with structured evidence.
         </h1>
         <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-          Disputiq was created to solve a widespread systemic problem: Indian consumers lose crores of rupees each year to delayed refunds, wrong deliveries, and circular customer support bots.
+          Disputiq helps consumers organise delayed-refund, wrong-delivery and support-loop disputes into a clear case file.
         </p>
       </div>
 
       <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-7 shadow-editorial space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
         <h2 className="text-lg font-black text-dark-900">Why Disputiq Exists</h2>
         <p>
-          India&apos;s digital commerce market handles tens of millions of packages every single day. When an order goes wrong, consumers are forced through rigid chatbot decision trees, repetitive verification questions, and passing of blame between platforms, sellers, and courier providers.
+          When an order goes wrong, consumers are often sent through chatbot decision trees, repetitive verification questions, and passing of blame between platforms, sellers, and courier providers.
         </p>
         <p>
           Most consumers already have the necessary documentation: tax invoices, UPI debit receipts, doorstep pickup slips, and chat logs. However, without structured organization, their legitimate claims are easily ignored.
         </p>
         <p>
-          Disputiq provides the software bridge: turning fragmented screenshots into clear, audit-ready case dossiers that demand attention from authorized Grievance Officers and pre-litigation mediation desks.
+          Disputiq turns fragmented screenshots into an organised case file you can send to support, a grievance officer, or the National Consumer Helpline.
         </p>
       </div>
 

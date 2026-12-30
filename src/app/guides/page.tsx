@@ -15,7 +15,7 @@ export default function GuidesPage() {
           Consumer Dispute Guides
         </h1>
         <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-          Step-by-step resolution workflows, evidence requirements, and statutory escalation paths for online shopping problems in India.
+          Step-by-step resolution workflows, evidence checklists, and escalation paths for online shopping problems in India.
         </p>
       </div>
 

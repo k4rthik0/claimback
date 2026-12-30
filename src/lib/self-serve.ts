@@ -4,10 +4,10 @@ export const inr = (n:number)=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 export interface EscalationStepDef { key:string; title:string; channel:string; waitHours:number; description:string; }
 export const ESCALATION_STEPS: EscalationStepDef[] = [
- {key:'support',title:'Platform support',channel:'In-app chat / help centre',waitHours:72,description:'Raise it in the app first and save the ticket ID and chat transcript.'},
- {key:'grievance',title:'Grievance officer',channel:'Email',waitHours:48,description:'E-commerce rules require acknowledgement within 48 hours and redressal within one month.'},
- {key:'nch',title:'National Consumer Helpline',channel:'1915 / consumerhelpline.gov.in',waitHours:24*15,description:'Free government pre-litigation channel. Companies usually respond here.'},
- {key:'ejagriti',title:'e-Jagriti consumer commission',channel:'e-jagriti.gov.in',waitHours:0,description:'Formal online filing. You file it yourself online.'},
+ {key:'support',title:'Platform support',channel:'In-app chat / help centre',waitHours:72,description:'Raise it in the app first and save the ticket ID and chat transcript. 72 hours is a suggested follow-up point, not a platform deadline.'},
+ {key:'grievance',title:'Grievance officer',channel:'Email',waitHours:48,description:'Rule 4(5), Consumer Protection (E-Commerce) Rules, 2020: acknowledgement within 48 hours and redressal within one month.'},
+ {key:'nch',title:'National Consumer Helpline',channel:'1915 / consumerhelpline.gov.in',waitHours:24*15,description:'Government pre-litigation channel (Department of Consumer Affairs). Suggested follow-up after 15 days — not an official resolution deadline.'},
+ {key:'ejagriti',title:'e-Jagriti consumer commission',channel:'e-jagriti.gov.in',waitHours:0,description:'Formal consumer commission filing through the official e-Jagriti portal. Check jurisdiction, fees and limitation before filing.'},
 ];
 
 export function platformFor(name?:string){ return PLATFORMS_DATA.find(p=>p.name.toLowerCase()===(name||'').toLowerCase()||p.slug===(name||'').toLowerCase()); }
@@ -42,11 +42,11 @@ export function missingProof(c:any){
 
 export const PLAYBOOKS = PLATFORMS_DATA.filter(p=>['amazon-india','flipkart','meesho','myntra','zomato','zepto'].includes(p.slug)).map(p=>({
  slug:p.slug,name:p.name,support_url:p.support_url,
- grievance_email:p.grievance_information.email||'',grievance_address:p.grievance_information.address||'',
+ grievance_email:p.grievance_information.email||'',grievance_address:p.grievance_information.address||'',source_url:p.grievance_information.source_url||p.support_url,scope_note:p.grievance_information.scope_note||'',
  policy:p.official_consumer_information,notes:p.grievance_information.notes||'',
  script:`“My order ${'{order_id}'} for ${'{amount}'} is unresolved. Please give me a ticket ID, the exact refund date in writing, and escalate to your grievance team if you cannot resolve it today.”`,
  evidence:['Tax invoice','Payment proof with UTR/reference','Support chat transcript with ticket ID','Photos with shipping label (wrong/damaged item)','Return pickup AWB slip if returned'],
- steps:['Raise in-app support, save transcript','Email grievance officer, 48-hour acknowledgement','National Consumer Helpline 1915','e-Jagriti filing if still ignored'],
+ steps:['Raise in-app support, save transcript','Email grievance officer (48-hour acknowledgement, one-month redressal under Rule 4(5))','National Consumer Helpline 1915','e-Jagriti filing if still unresolved'],
 }));
 
 export function scamCheck(input:{seller?:string;link?:string;gstin?:string}){
@@ -78,9 +78,9 @@ export function deadlineHints(c:any){
  const out:{title:string;due:string;rule:string}[]=[]; const buy=c.purchase_date?new Date(c.purchase_date):null;
  if(buy&&!isNaN(buy.getTime())){
    const add=(d:number)=>new Date(buy.getTime()+d*864e5).toISOString().slice(0,10);
-   out.push({title:'Return window check (typical 7–14 days)',due:add(14),rule:'return_window'});
-   out.push({title:'Warranty / defect reporting check',due:add(365),rule:'warranty'});
-   out.push({title:'Consumer commission limitation (2 years from cause of action)',due:add(730),rule:'limitation'});
+   out.push({title:'Check the return window shown on your order page (generic reminder only)',due:add(14),rule:'return_window'});
+   out.push({title:'Check your warranty terms (generic reminder only)',due:add(365),rule:'warranty'});
+   out.push({title:'Consumer commission limitation: 2 years from cause of action (Section 69) — date shown is from purchase, verify your cause-of-action date',due:add(730),rule:'limitation'});
  }
  if(c.refund_promised_date) out.push({title:'Refund promised by platform',due:String(c.refund_promised_date).slice(0,10),rule:'refund_promised'});
  return out;

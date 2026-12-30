@@ -39,7 +39,7 @@ export const GUIDES_DATA: Guide[] = [
     readTime: '6 min read',
     platform: 'Amazon India',
     summary: 'What to do when Amazon shows refund processed or promised, but money has not been credited to your bank account, card, or Amazon Pay balance.',
-    problemExplanation: 'Under Indian banking and e-commerce guidelines, refunds initiated to original payment methods (UPI, credit/debit card, net banking) typically reflect within 2 to 5 business days with a Bank Reference Number (RRN). When a refund stalls, the issue is often a delayed payment gateway settlement or unlinked merchant transaction.',
+    problemExplanation: 'Refund credit timing depends on the payment method and your bank. Ask the platform for the refund reference (ARN/RRN/UTR) and the date it was initiated, then ask your bank to trace it.',
     commonScenarios: [
       'Return pickup completed over 7 days ago but refund status stuck on "Return in Transit"',
       'Amazon app indicates "Refund Issued" with no RRN / UTR number provided',
@@ -51,7 +51,7 @@ export const GUIDES_DATA: Guide[] = [
         step: 1,
         title: 'Obtain the 12-digit RRN / UTR Number',
         description: 'Contact Amazon customer support via chat or call and request the exact Acquirer Reference Number (ARN) or UTR for the refund transaction.',
-        tips: 'Do not accept generic statements like "please wait 3-5 days" if the promised date has passed. Request the ARN.'
+        tips: 'If the date the platform promised has passed, ask for the ARN/RRN in writing.'
       },
       {
         step: 2,
@@ -62,7 +62,7 @@ export const GUIDES_DATA: Guide[] = [
       {
         step: 3,
         title: 'Escalate to Amazon Grievance Officer',
-        description: 'If Level 1 support fails to resolve the credit within 72 hours, submit a structured dispute dossier to the designated Grievance Officer (grievance-officer@amazon.in).',
+        description: 'If support does not resolve it (72 hours is a practical follow-up point, not a platform deadline), write to the Grievance Officer (grievance-officer@amazon.in, checked 30 Dec 2026 on Amazon\'s official privacy notice).',
         tips: 'Under Consumer Protection (E-Commerce) Rules 2020, grievance officers must acknowledge complaints within 48 hours.'
       },
       {
@@ -83,7 +83,7 @@ export const GUIDES_DATA: Guide[] = [
         title: 'Consumer Protection (E-Commerce) Rules, 2020',
         authority: 'Department of Consumer Affairs, Govt. of India',
         url: 'https://consumeraffairs.nic.in/acts-and-rules/consumer-protection/consumer-protection-e-commerce-rules-2020',
-        notes: 'Section 5(3) & 6: Obligation of e-commerce entity regarding refund timelines and grievance redressal.'
+        notes: 'Rule 4(4)–4(5): grievance officer, acknowledgement within 48 hours, redressal within one month.'
       },
       {
         title: 'National Consumer Helpline (NCH / INGRAM)',
@@ -93,10 +93,10 @@ export const GUIDES_DATA: Guide[] = [
       }
     ],
     escalationPathways: [
-      { level: 'Level 1', target: 'Amazon In-App Customer Support & Chat', window: '24-48 hours' },
-      { level: 'Level 2', target: 'Amazon Grievance Officer (grievance-officer@amazon.in)', window: '48 hours ack / 15 days resolution' },
-      { level: 'Level 3', target: 'National Consumer Helpline (NCH 1915)', window: '15-30 days' },
-      { level: 'Level 4', target: 'District Consumer Commission via e-Daakhil', window: 'Formal adjudication' }
+      { level: 'Level 1', target: 'Amazon In-App Customer Support & Chat', window: 'Suggested follow-up: 72 hours' },
+      { level: 'Level 2', target: 'Amazon Grievance Officer (grievance-officer@amazon.in)', window: '48 hours ack / one month redressal (Rule 4(5))' },
+      { level: 'Level 3', target: 'National Consumer Helpline (NCH 1915)', window: 'No official resolution deadline; follow up on your docket' },
+      { level: 'Level 4', target: 'District Consumer Commission via e-Jagriti', window: 'Formal adjudication' }
     ]
   },
   {
@@ -123,7 +123,7 @@ export const GUIDES_DATA: Guide[] = [
       {
         step: 2,
         title: 'Raise Return Request within Policy Window',
-        description: 'Initiate return under "Wrong Item Delivered" or "Item Defective/Damaged" within the designated return window (usually 7-10 days).',
+        description: 'Initiate return under "Wrong Item Delivered" or "Item Defective/Damaged" within the return window shown on your order/product page — it varies by category.',
         tips: 'Upload clear photos directly into the Flipkart app.'
       },
       {
@@ -150,13 +150,13 @@ export const GUIDES_DATA: Guide[] = [
         title: 'Consumer Protection Act, 2019 - Defective Goods & Unfair Trade Practice',
         authority: 'Ministry of Consumer Affairs',
         url: 'https://consumeraffairs.nic.in/acts-and-rules/consumer-protection',
-        notes: 'Section 2(10) Deficiency, Section 2(11) Defect, Section 2(47) Unfair Trade Practice.'
+        notes: 'Section 2(10) Defect, Section 2(11) Deficiency, Section 2(47) Unfair Trade Practice.'
       }
     ],
     escalationPathways: [
-      { level: 'Level 1', target: 'Flipkart Help Center Request', window: '48 hours' },
-      { level: 'Level 2', target: 'Flipkart Grievance Redressal (grievance.officer@flipkart.com)', window: '48 hours ack / 15-30 days' },
-      { level: 'Level 3', target: 'National Consumer Helpline (NCH)', window: '30 days' }
+      { level: 'Level 1', target: 'Flipkart Help Center Request', window: 'Suggested follow-up: 72 hours' },
+      { level: 'Level 2', target: 'Flipkart Grievance Redressal (grievance.officer@flipkart.com)', window: '48 hours ack / one month redressal (Rule 4(5))' },
+      { level: 'Level 3', target: 'National Consumer Helpline (NCH)', window: 'No official resolution deadline' }
     ]
   },
   {
@@ -188,7 +188,7 @@ export const GUIDES_DATA: Guide[] = [
       {
         step: 3,
         title: 'Formal Escalation to Meesho Grievance Officer',
-        description: 'Email grievance-officer@meesho.com with order details and call log screenshots.',
+        description: 'Email legalsupport@meesho.com (Meesho\'s official grievance contact, checked 30 Dec 2026) with order details and call log screenshots.',
         tips: 'Provide UPI ID or bank account details registered on the app.'
       }
     ],
@@ -206,9 +206,9 @@ export const GUIDES_DATA: Guide[] = [
       }
     ],
     escalationPathways: [
-      { level: 'Level 1', target: 'Meesho In-App Support', window: '24-48 hours' },
-      { level: 'Level 2', target: 'Meesho Grievance Officer', window: '48 hours ack' },
-      { level: 'Level 3', target: 'NCH 1915', window: '15-30 days' }
+      { level: 'Level 1', target: 'Meesho In-App Support', window: 'Suggested follow-up: 72 hours' },
+      { level: 'Level 2', target: 'Meesho Grievance Officer (legalsupport@meesho.com)', window: '48 hours ack / one month redressal' },
+      { level: 'Level 3', target: 'NCH 1915', window: 'No official resolution deadline; follow up on your docket' }
     ]
   },
   {
@@ -240,8 +240,8 @@ export const GUIDES_DATA: Guide[] = [
       {
         step: 3,
         title: 'Escalate to Myntra Grievance Redressal Officer',
-        description: 'Send formal complaint to grievanceofficer@myntra.com with all photo records.',
-        tips: 'Myntra is governed by statutory grievance timelines under Indian IT & E-Commerce rules.'
+        description: 'Send formal complaint to customergrievance@myntra.com (Myntra\'s official grievance page, checked 30 Dec 2026) with all photo records.',
+        tips: 'Rule 4(5) of the E-Commerce Rules, 2020: acknowledgement within 48 hours, redressal within one month.'
       }
     ],
     evidenceChecklist: [
@@ -258,41 +258,41 @@ export const GUIDES_DATA: Guide[] = [
       }
     ],
     escalationPathways: [
-      { level: 'Level 1', target: 'Myntra App Support Chat', window: '24 hours' },
-      { level: 'Level 2', target: 'Myntra Grievance Officer', window: '48 hours ack' },
-      { level: 'Level 3', target: 'NCH 1915', window: '30 days' }
+      { level: 'Level 1', target: 'Myntra App Support Chat', window: 'Suggested follow-up: 72 hours' },
+      { level: 'Level 2', target: 'Myntra Grievance Officer (customergrievance@myntra.com)', window: '48 hours ack / one month redressal' },
+      { level: 'Level 3', target: 'NCH 1915', window: 'No official resolution deadline' }
     ]
   },
   {
     slug: 'how-to-file-consumer-complaint-india',
-    title: 'How to File a Consumer Dispute in India (NCH, Grievance & e-Daakhil)',
+    title: 'How to File a Consumer Dispute in India (Grievance Officer, NCH & e-Jagriti)',
     category: 'Legal & Regulatory Guides',
     readTime: '8 min read',
-    summary: 'A complete, structured walkthrough of Indian consumer redressal mechanisms: Platform Grievance Officer, National Consumer Helpline (NCH 1915), and e-Daakhil Commission filing.',
-    problemExplanation: 'India has a well-defined 3-tier consumer protection system strengthened by the Consumer Protection Act 2019 and E-Commerce Rules 2020. Understanding the proper escalation sequence saves months of delays and yields high resolution rates.',
+    summary: 'A structured walkthrough of Indian consumer redressal routes: platform grievance officer, National Consumer Helpline (NCH 1915), and e-Jagriti consumer commission filing.',
+    problemExplanation: 'The Consumer Protection Act, 2019 and E-Commerce Rules, 2020 set out escalation routes. Working through them in order, with evidence, keeps your complaint traceable.',
     commonScenarios: [
       'Company stops responding to customer care tickets',
       'High-value electronics or vehicle service failure exceeding ₹10,000+',
-      'Unfair cancellation charges or refusal of statutory warranty'
+      'Unfair cancellation charges or refusal of warranty service'
     ],
     stepByStepAction: [
       {
         step: 1,
         title: 'Tier 1: Internal Platform Grievance Officer',
-        description: 'Every e-commerce platform in India must designate a Resident Grievance Officer. Submitting a structured written complaint with evidence triggers statutory compliance obligations.',
-        tips: 'Statutory mandate: Acknowledgment within 48 hours, resolution within 30 days.'
+        description: 'Rule 4(4) of the E-Commerce Rules, 2020 requires e-commerce entities to appoint a grievance officer and display their name, contact details and designation.',
+        tips: 'Rule 4(5): acknowledgement within 48 hours, redressal within one month.'
       },
       {
         step: 2,
         title: 'Tier 2: National Consumer Helpline (NCH / INGRAM)',
-        description: 'Operated by the Department of Consumer Affairs. Register your dispute online at consumerhelpline.gov.in, via WhatsApp (8800001915), or call 1915. Over 800+ convergence partner companies actively resolve disputes on this portal.',
+        description: 'Operated by the Department of Consumer Affairs as a pre-litigation channel. Register at consumerhelpline.gov.in, call 1915 or 1800-11-4000, or use WhatsApp/SMS 8800001915.',
         tips: 'Always save your NCH Docket Number (e.g. DOC-XXXXXX).'
       },
       {
         step: 3,
-        title: 'Tier 3: Formal Complaint via e-Daakhil (Consumer Commission)',
-        description: 'For contested claims or compensation, file a formal consumer case digitally on edaakhil.nic.in to the District Consumer Disputes Redressal Commission.',
-        tips: 'No advocate is mandatory for consumer commission hearings; consumers can represent themselves.'
+        title: 'Tier 3: Formal Complaint via e-Jagriti (Consumer Commission)',
+        description: 'For contested claims or compensation, file through the official e-Jagriti portal (e-jagriti.gov.in), which integrates the earlier e-Daakhil system. Check jurisdiction, court fee and the two-year limitation under Section 69 before filing.',
+        tips: 'Many consumers file themselves; consider legal advice for high-value or contested claims.'
       }
     ],
     evidenceChecklist: [
@@ -305,19 +305,19 @@ export const GUIDES_DATA: Guide[] = [
         title: 'National Consumer Helpline Portal',
         authority: 'Department of Consumer Affairs, Govt. of India',
         url: 'https://consumerhelpline.gov.in',
-        notes: 'Convergence partner dispute resolution platform.'
+        notes: 'Pre-litigation grievance channel; call 1915 / 1800-11-4000.'
       },
       {
-        title: 'e-Daakhil Online Filing System',
-        authority: 'National Consumer Disputes Redressal Commission',
-        url: 'https://edaakhil.nic.in',
-        notes: 'Online filing for District, State, and National Consumer Commissions.'
+        title: 'e-Jagriti Portal',
+        authority: 'Department of Consumer Affairs / NIC',
+        url: 'https://e-jagriti.gov.in',
+        notes: 'Unified consumer commission filing portal (launched 1 Jan 2025; integrates e-Daakhil).'
       }
     ],
     escalationPathways: [
-      { level: 'Tier 1', target: 'Company Grievance Officer', window: '48h ack / 30d resolution' },
-      { level: 'Tier 2', target: 'National Consumer Helpline (NCH 1915)', window: '15-45 days' },
-      { level: 'Tier 3', target: 'District Consumer Commission (e-Daakhil)', window: 'Statutory hearing' }
+      { level: 'Tier 1', target: 'Company Grievance Officer', window: '48h ack / one month redressal (Rule 4(5))' },
+      { level: 'Tier 2', target: 'National Consumer Helpline (NCH 1915)', window: 'No official resolution deadline' },
+      { level: 'Tier 3', target: 'District Consumer Commission (e-Jagriti)', window: 'Commission process; check limitation (Section 69)' }
     ]
   },
   {
@@ -336,7 +336,7 @@ export const GUIDES_DATA: Guide[] = [
     stepByStepAction: [
       {
         step: 1,
-        title: 'Report Within 60-120 Minutes of Delivery',
+        title: 'Report as soon as you notice the problem',
         description: 'Take immediate photos of the delivery bag, restaurant receipt sticker, and delivered items side-by-side.',
         tips: 'Do not discard food packaging until photos are captured.'
       },
@@ -349,7 +349,7 @@ export const GUIDES_DATA: Guide[] = [
       {
         step: 3,
         title: 'Escalate to Platform Grievance Redressal',
-        description: 'Email grievances@swiggy.in or grievanceofficer@zomato.com with order ID, restaurant name, and photos.',
+        description: 'Email grievance@zomato.com for Zomato (official terms, checked 30 Dec 2026). For Swiggy, grievances@swiggy.in is listed in its privacy policy for policy/grievance queries — use in-app support first for order issues. Include order ID, restaurant name, and photos.',
         tips: 'For food safety hazards, cite FSSAI guidelines.'
       }
     ],
@@ -367,9 +367,9 @@ export const GUIDES_DATA: Guide[] = [
       }
     ],
     escalationPathways: [
-      { level: 'Level 1', target: 'In-App Support Chat', window: 'Immediate (15-30 min)' },
-      { level: 'Level 2', target: 'Platform Grievance Desk', window: '48 hours' },
-      { level: 'Level 3', target: 'NCH 1915 / FSSAI Portal', window: '15 days' }
+      { level: 'Level 1', target: 'In-App Support Chat', window: 'Report promptly; no official minute deadline' },
+      { level: 'Level 2', target: 'Platform Grievance Desk', window: '48 hours ack / one month redressal' },
+      { level: 'Level 3', target: 'NCH 1915 / FSSAI Food Safety Connect (1800112100)', window: 'No official resolution deadline' }
     ]
   },
   {
@@ -399,14 +399,14 @@ export const GUIDES_DATA: Guide[] = [
       },
       {
         step: 3,
-        title: 'Escalate to Nodal Email if Automated Resolution Fails',
-        description: 'Contact nodal@blinkit.com or grievance.officer@zeptonow.com.',
+        title: 'Escalate if automated resolution fails',
+        description: 'For Zepto, email grievances@zeptonow.com (official terms, checked 30 Dec 2026). For Blinkit, no main-platform grievance email could be verified on blinkit.com on 30 Dec 2026 — the unverified address was removed; use in-app help and the official Blinkit privacy page.',
         tips: 'Include order timestamp and bag barcode.'
       }
     ],
     evidenceChecklist: [
       { item: 'In-App Digital Invoice', mandatory: true, reason: 'Confirms item list and delivery batch' },
-      { item: 'Photo of item with visible Expiry Date / Batch', mandatory: true, reason: 'Indisputable proof of expired or rotten goods' }
+      { item: 'Photo of item with visible Expiry Date / Batch', mandatory: true, reason: 'Evidence of expired or rotten goods' }
     ],
     officialReferences: [
       {
@@ -417,9 +417,9 @@ export const GUIDES_DATA: Guide[] = [
       }
     ],
     escalationPathways: [
-      { level: 'Level 1', target: 'In-App Help Desk', window: '10-30 min' },
-      { level: 'Level 2', target: 'Nodal Officer Email', window: '48 hours' },
-      { level: 'Level 3', target: 'NCH 1915', window: '15 days' }
+      { level: 'Level 1', target: 'In-App Help Desk', window: 'Report promptly' },
+      { level: 'Level 2', target: 'Grievance Officer (Zepto) / official help (Blinkit)', window: '48 hours ack / one month redressal' },
+      { level: 'Level 3', target: 'NCH 1915', window: 'No official resolution deadline' }
     ]
   }
 ];

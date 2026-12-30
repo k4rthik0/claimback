@@ -1,85 +1,37 @@
 import React from 'react';
 import Link from 'next/link';
-import DisputiqLogo from '@/components/DisputiqLogo';
-import { ShieldCheck, ExternalLink } from 'lucide-react';
-
 export default function Footer() {
-  return (
-    <footer className="bg-white/40 backdrop-blur-md text-slate-600 text-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 text-left">
-          {/* Brand Col */}
-          <div className="lg:col-span-2 space-y-3.5">
-            <DisputiqLogo variant="full" size="lg" withLink={true} showTagline={true} />
-            <p className="text-slate-600 leading-relaxed max-w-sm font-normal text-xs pt-1">
-              Organize scattered evidence from purchases and services into structured, audit-ready case files.
-            </p>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/60 border border-white/60 text-[11px] font-medium text-dark-900">
-              <ShieldCheck className="w-3.5 h-3.5 text-dark-900" />
-              <span>India consumer redressal</span>
-            </div>
-          </div>
-
-          {/* Product Col */}
-          <div className="space-y-2.5">
-            <h4 className="font-bold text-dark-900 text-xs uppercase tracking-wider">Product</h4>
-            <ul className="space-y-1.5 text-slate-600 font-medium">
-              <li><Link href="/start-claim" className="hover:text-dark-900 transition-colors">Start a Case</Link></li>
-              <li><Link href="/dashboard" className="hover:text-dark-900 transition-colors">My Cases</Link></li>
-              <li><Link href="/how-it-works" className="hover:text-dark-900 transition-colors">How It Works</Link></li>
-              <li><Link href="/platforms" className="hover:text-dark-900 transition-colors">Supported Platforms</Link></li>
-            </ul>
-          </div>
-
-          {/* Resources Col */}
-          <div className="space-y-2.5">
-            <h4 className="font-bold text-dark-900 text-xs uppercase tracking-wider">Resources</h4>
-            <ul className="space-y-1.5 text-slate-600 font-medium">
-              <li><Link href="/guides" className="hover:text-dark-900 transition-colors">Dispute Guides</Link></li>
-              <li><Link href="/guides/how-to-file-consumer-complaint-india" className="hover:text-dark-900 transition-colors">Consumer Court Filing</Link></li>
-              <li>
-                <a href="https://consumerhelpline.gov.in" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-dark-900 transition-colors">
-                  NCH 1915 <ExternalLink className="w-3 h-3 text-slate-400" />
-                </a>
-              </li>
-              <li>
-                <a href="https://edaakhil.nic.in" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-dark-900 transition-colors">
-                  e-Daakhil Commission <ExternalLink className="w-3 h-3 text-slate-400" />
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Company & Legal */}
-          <div className="space-y-2.5">
-            <h4 className="font-bold text-dark-900 text-xs uppercase tracking-wider">Company & Legal</h4>
-            <ul className="space-y-1.5 text-slate-600 font-medium">
-              <li><Link href="/about" className="hover:text-dark-900 transition-colors">About</Link></li>
-              <li><Link href="/contact" className="hover:text-dark-900 transition-colors">Contact</Link></li>
-              <li><Link href="/privacy" className="hover:text-dark-900 transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="hover:text-dark-900 transition-colors">Terms of Service</Link></li>
-              <li><Link href="/disclaimer" className="hover:text-dark-900 transition-colors">Disclaimer</Link></li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Disclaimer */}
-        <div className="mt-10 pt-6 border-t border-slate-100 space-y-3 text-left">
-          <p className="text-[11px] text-slate-500 leading-relaxed font-normal">
-            <strong className="text-dark-900 font-semibold">Statutory Disclaimer: </strong>
-            Disputiq is an informational and organizational consumer-assistance platform. It is <strong>NOT</strong> a law firm and does <strong>NOT</strong> provide legal representation, legal opinions, or guarantee outcomes. References to the Consumer Protection Act 2019 and E-Commerce Rules 2020 are informational.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-[11px] text-slate-400">
-            <p>© 2026 Disputiq Technologies India. All rights reserved.</p>
-            <div className="flex items-center gap-4">
-              <Link href="/privacy" className="hover:text-dark-900 transition-colors">Privacy</Link>
-              <Link href="/terms" className="hover:text-dark-900 transition-colors">Terms</Link>
-              <Link href="/disclaimer" className="hover:text-dark-900 transition-colors">Disclaimer</Link>
-            </div>
-          </div>
-        </div>
+  return <footer className="border-t border-black/5 mt-10">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-3 gap-6 text-sm text-slate-600">
+      <div className="space-y-2">
+        <p className="text-lg font-extrabold tracking-tight text-dark-900">Disputiq</p>
+        <p>Free, no-login tools for Indian consumer disputes. Everything runs in your browser; saved drafts stay on your device.</p>
       </div>
-    </footer>
-  );
+      <div className="space-y-2">
+        <p className="font-bold text-dark-900">Tools</p>
+        <ul className="space-y-1.5">
+          <li><Link className="hover:text-dark-900" href="/tools/grievance-directory">Grievance email directory</Link></li>
+          <li><Link className="hover:text-dark-900" href="/tools/refund-letter">Refund letter generator</Link></li>
+          <li><Link className="hover:text-dark-900" href="/tools/scam-checker">Scam checker</Link></li>
+          <li><Link className="hover:text-dark-900" href="/tools/my-checklist">My checklist & saved drafts</Link></li>
+          <li><Link className="hover:text-dark-900" href="/playbooks">Platform playbooks</Link></li>
+          <li><Link className="hover:text-dark-900" href="/guides">Guides</Link></li>
+        </ul>
+      </div>
+      <div className="space-y-2">
+        <p className="font-bold text-dark-900">Official routes</p>
+        <ul className="space-y-1.5">
+          <li><a className="hover:text-dark-900" href="https://consumerhelpline.gov.in" target="_blank" rel="noreferrer">National Consumer Helpline (1915)</a></li>
+          <li><a className="hover:text-dark-900" href="https://e-jagriti.gov.in" target="_blank" rel="noreferrer">e-Jagriti</a></li>
+          <li><Link className="hover:text-dark-900" href="/disclaimer">Disclaimer</Link></li>
+          <li><Link className="hover:text-dark-900" href="/privacy">Privacy</Link></li>
+          <li><Link className="hover:text-dark-900" href="/terms">Terms</Link></li>
+          <li><Link className="hover:text-dark-900" href="/contact">Contact</Link></li>
+        </ul>
+      </div>
+    </div>
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-8 text-xs text-slate-500">
+      Disputiq is an informational self-help tool, <strong>not</strong> a law firm. It does not provide legal advice or representation and does not guarantee outcomes. Verify contacts on the official source linked for each platform before sending.
+    </div>
+  </footer>;
 }

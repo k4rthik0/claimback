@@ -20,7 +20,7 @@ export default function TermsPage() {
         <div>
           <h2 className="text-base font-black text-dark-900">1. Nature of the Service</h2>
           <p className="mt-1">
-            Disputiq is a software-enabled consumer dispute organization, evidence extraction, and documentation tool. Disputiq is NOT a law firm and does not provide legal representation, legal advice, or court appearances.
+            Disputiq is a software-enabled consumer dispute organisation and documentation tool. Disputiq is NOT a law firm and does not provide legal representation, legal advice, or court appearances.
           </p>
         </div>
 

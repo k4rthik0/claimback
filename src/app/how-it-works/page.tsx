@@ -12,11 +12,9 @@ import {
   CheckCircle2,
   Sparkles
 } from 'lucide-react';
-import { useAuth } from '@/context/AuthContext';
 
 export default function HowItWorksPage() {
-  const { loginDemo } = useAuth();
-
+  
   const steps = [
     {
       num: '01',
@@ -47,25 +45,25 @@ export default function HowItWorksPage() {
     {
       num: '03',
       title: 'Disputiq organizes it',
-      subtitle: 'Automatic entity extraction & timeline reconstruction',
+      subtitle: 'You confirm the details; Disputiq builds the timeline',
       description:
-        'Our engine extracts order IDs, transaction amounts, GSTINs, and timestamps to build an undisputed, chronological case timeline. We show you all extracted entities on a confirmation card for verification.',
+        'Disputiq does not guess facts from your documents. You enter and confirm the order ID, amount and dates, and the case timeline is built from what you provide.',
       typicalItems: [
-        'Extracts Order ID and gross transaction amounts',
+        'You enter the order ID and amount',
         'Aligns delivery and return handover dates',
-        'Identifies written customer support commitments'
+        'Records written customer support commitments you add'
       ],
       tag: 'STAGE 3 // RECONSTRUCTION'
     },
     {
       num: '04',
       title: 'Understand your case',
-      subtitle: 'Case Readiness (0–100%) & statutory grievance generation',
+      subtitle: 'Case Readiness (0–100%) & grievance drafts',
       description:
-        'Receive an objective Case Readiness score detailing verified documentation vs missing proof. Disputiq generates formal escalation letters tailored to Indian consumer protection rules.',
+        'See a Case Readiness checklist score (an internal guide, not a legal measure) showing documentation you have vs missing proof, plus escalation drafts citing Indian consumer protection rules.',
       typicalItems: [
         'Case Readiness score across 4 pillars',
-        'Custom Grievance Officer formal notices (Rule 5(3))',
+        'Grievance Officer draft notices (Rule 4(5))',
         'National Consumer Helpline (NCH 1915) registration drafts'
       ],
       tag: 'STAGE 4 // READINESS'
@@ -73,13 +71,13 @@ export default function HowItWorksPage() {
     {
       num: '05',
       title: 'Know what to do next',
-      subtitle: 'Single audit-ready case file with statutory deadline reminders',
+      subtitle: 'One case file with deadline reminders',
       description:
-        'Track responses within the mandatory 48-hour acknowledgment window under the Consumer Protection (E-Commerce) Rules, 2020. Download official PDF case files ready for submission.',
+        'Track the 48-hour acknowledgement and one-month redressal timeline under Rule 4(5) of the Consumer Protection (E-Commerce) Rules, 2020, and download a PDF case summary.',
       typicalItems: [
-        '48-hour statutory response deadline tracker',
+        '48-hour acknowledgement deadline tracker',
         'Printable Disputiq Case Dossier (PDF)',
-        'Pre-litigation docket numbers log'
+        'Docket / ticket numbers log'
       ],
       tag: 'STAGE 5 // NEXT ACTION'
     }
@@ -155,7 +153,7 @@ export default function HowItWorksPage() {
             READY TO ORGANIZE YOUR EVIDENCE?
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-            Start a case in under 3 minutes.
+            Start a case.
           </h2>
         </div>
 
@@ -165,18 +163,11 @@ export default function HowItWorksPage() {
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
-            href="/start-claim"
+            href="/tools/grievance-directory"
             className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-electric-lime hover:bg-electric-limeLight text-dark-900 font-black text-xs uppercase tracking-wider border border-black/10 shadow-editorial transition-all flex items-center justify-center gap-2"
           >
             START A CASE <ArrowRight className="w-4 h-4" />
           </Link>
-
-          <button
-            onClick={loginDemo}
-            className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs uppercase tracking-wider border border-slate-700 transition-colors flex items-center justify-center gap-1.5"
-          >
-            <Sparkles className="w-4 h-4 text-electric-lime" /> EXPLORE DEMO CASE
-          </button>
         </div>
       </div>
     </div>

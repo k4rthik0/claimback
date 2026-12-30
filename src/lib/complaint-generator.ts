@@ -24,9 +24,9 @@ export function generateComplaintDraft(
     maximumFractionDigits: 0
   }).format(claim.claim_amount);
 
-  const grievanceEmail = platform?.grievance_information?.email || 'grievance-officer@company.com';
+  const grievanceEmail = platform?.grievance_information?.email || 'No verified grievance email — use the platform official help page';
   const grievanceOfficer = platform?.grievance_information?.officer_name || 'The Grievance Officer';
-  const grievanceAddress = platform?.grievance_information?.address || `${claim.platform_name} Registered Office, India`;
+  const grievanceAddress = platform?.grievance_information?.address || 'Address not verified — check the platform official page';
 
   const evidenceListText = (claim.evidence && claim.evidence.length > 0)
     ? claim.evidence.map((e, idx) => `  ${idx + 1}. ${e.original_name} (${e.category.replace(/_/g, ' ')})`).join(NL)
@@ -73,7 +73,7 @@ export function generateComplaintDraft(
       'SUPPORTING EVIDENCE ATTACHED:',
       evidenceListText,
       '',
-      'Please confirm the resolution within 48 hours.',
+      'Please confirm the resolution timeline in writing.',
       '',
       'Sincerely,',
       consumerName,
@@ -116,7 +116,7 @@ export function generateComplaintDraft(
       'RELIEF REQUESTED:',
       `I request that a senior supervisor review this record and authorize the pending refund of ${amountFormatted} without further delay.`,
       '',
-      'Kindly provide a definitive ticket resolution number and expected credit timestamp within 24 hours.',
+      'Kindly provide a ticket reference and the expected credit date in writing.',
       '',
       'Regards,',
       consumerName,
@@ -140,7 +140,7 @@ export function generateComplaintDraft(
       '',
       'Respected Grievance Officer,',
       '',
-      `I am submitting this formal grievance pursuant to the Consumer Protection (E-Commerce) Rules, 2020 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 regarding a deficiency in service and unfair dispute handling by ${claim.platform_name}.`,
+      `I am submitting this formal grievance under the Consumer Protection (E-Commerce) Rules, 2020 regarding this unresolved dispute by ${claim.platform_name}.`,
       '',
       '1. COMPLAINANT & TRANSACTION PARTICULARS:',
       `• Complainant Name: ${consumerName}`,
@@ -160,10 +160,10 @@ export function generateComplaintDraft(
       evidenceListText,
       '',
       '5. STATUTORY COMPLIANCE REQUEST:',
-      'In accordance with Rule 5(3) of the Consumer Protection (E-Commerce) Rules, 2020, e-commerce entities are mandated to acknowledge receipt of consumer grievances within 48 hours and effect redressal within one month.',
+      'In accordance with Rule 4(5) of the Consumer Protection (E-Commerce) Rules, 2020, e-commerce entities are mandated to acknowledge receipt of consumer grievances within 48 hours and effect redressal within one month.',
       '',
       'I respectfully request:',
-      '1. Formal written acknowledgment with a unique grievance tracking docket number within 48 hours.',
+      '1. Written acknowledgement of this grievance within 48 hours, with a reference number if available.',
       `2. Immediate processing and credit of the refund of ${amountFormatted} to my original payment source.`,
       '',
       'Failing receipt of appropriate redressal within the statutory timeframe, I reserve the right to escalate this complaint to the National Consumer Helpline (NCH) and institute proceedings before the appropriate Consumer Disputes Redressal Commission under the Consumer Protection Act, 2019.',
@@ -172,7 +172,7 @@ export function generateComplaintDraft(
       consumerName,
       `Date: ${new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' })}`
     ].join(NL),
-    notes: 'Mandatory statutory grievance channel. Platforms must acknowledge within 48 hours under Indian law.'
+    notes: 'Rule 4(5): acknowledgement within 48 hours, redressal within one month. Verify the contact on the official source before sending.'
   };
 
   const nchDraft: GeneratedComplaintDraft = {
@@ -253,7 +253,7 @@ export function generateComplaintDraft(
       'DISCLAIMER:',
       'Disputiq is an informational case-management platform and not a law firm. This document is a structured compilation of user-supplied evidence and facts.'
     ].join(NL),
-    notes: 'Comprehensive summary ready for consultation or submission to e-Daakhil.'
+    notes: 'Summary draft for e-Jagriti. Check jurisdiction, fee and limitation before filing.'
   };
 
   return {

@@ -1,43 +1,13 @@
 import React from 'react';
-import Link from 'next/link';
-
 export default function PrivacyPage() {
-  return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 text-dark-900 text-xs sm:text-sm">
-      <div className="space-y-2 text-left">
-        <span className="text-xs font-mono font-bold uppercase tracking-wider text-electric-indigo">
-          LEGAL & GOVERNANCE
-        </span>
-        <h1 className="text-4xl sm:text-5xl font-black text-dark-900 tracking-tight">
-          Privacy Policy
-        </h1>
-        <p className="text-slate-500 text-xs font-mono">
-          Last Updated: 24 August 2026 • Compliant with Digital Personal Data Protection (DPDP) Act, 2023
-        </p>
-      </div>
-
-      <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-7 shadow-editorial space-y-5 text-slate-700 leading-relaxed font-medium">
-        <div>
-          <h2 className="text-base font-black text-dark-900">1. Data Minimization & Isolation</h2>
-          <p className="mt-1">
-            Disputiq collects and processes only the personal data strictly required to organize your consumer dispute. This includes your name, email, order identifiers, transaction amounts, and documentary evidence files (such as tax invoices, courier slips, and chat transcripts).
-          </p>
-        </div>
-
-        <div>
-          <h2 className="text-base font-black text-dark-900">2. How Your Data is Used</h2>
-          <p className="mt-1">
-            Documentary evidence uploaded to Disputiq is parsed solely to extract factual metadata (order IDs, dates, GSTINs, UTR numbers) and generate structured timeline events and dispute letters. Your data is never sold, shared with data brokers, or used for third-party commercial advertising.
-          </p>
-        </div>
-
-        <div>
-          <h2 className="text-base font-black text-dark-900">3. Right to Erasure</h2>
-          <p className="mt-1">
-            In full alignment with the DPDP Act 2023, you maintain complete ownership of your case files and evidence. You can delete any uploaded document or entire dispute case at any time directly from your dashboard, which immediately purges all associated records.
-          </p>
-        </div>
-      </div>
+  return <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-8 text-dark-900">
+    <h1 className="text-4xl font-extrabold tracking-tight">Privacy</h1>
+    <p className="text-xs text-slate-500">Last updated: 30 December 2026</p>
+    <div className="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-7 shadow-editorial space-y-4 text-sm text-slate-700 leading-relaxed">
+      <p><b className="text-dark-900">No account, no uploads.</b> Disputiq is a static site. The tools run in your browser: details you type into the grievance directory, refund letter and scam checker are not sent to a Disputiq server.</p>
+      <p><b className="text-dark-900">Saved on your device only.</b> Saved drafts, your checklist and recently used tools are stored in your browser&apos;s localStorage. They stay on that device/browser until you delete them or clear browser data. Export a JSON backup from My checklist if you want a copy.</p>
+      <p><b className="text-dark-900">When you send a draft</b> through your own mail app, that email is between you and the recipient; Disputiq is not a party to it.</p>
+      <p><b className="text-dark-900">Hosting logs.</b> Like any website, the static host serving these pages may keep standard server logs (such as IP address and pages requested) under its own policy.</p>
     </div>
-  );
+  </div>;
 }

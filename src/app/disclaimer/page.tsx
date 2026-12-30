@@ -29,7 +29,7 @@ export default function DisclaimerPage() {
         <div>
           <h2 className="text-base font-black text-dark-900">1. Software Assistance Only</h2>
           <p className="mt-1">
-            Disputiq provides automated document organization, optical character recognition (OCR), chronological timeline visualization, and informational complaint drafts. No attorney-client relationship is formed by using Disputiq.
+            Disputiq provides document organisation, timeline visualisation, and informational complaint drafts based on details you enter. It does not extract or verify facts from your documents for you. No attorney-client relationship is formed by using Disputiq.
           </p>
         </div>
 

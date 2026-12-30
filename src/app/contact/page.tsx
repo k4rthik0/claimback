@@ -14,7 +14,7 @@ export default function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    showToast('Your message has been sent. We will respond within 24 hours.', 'success');
+    showToast('This form does not send yet — no support mailbox is published. Your message was not sent.', 'info');
   };
 
   return (
@@ -27,7 +27,7 @@ export default function ContactPage() {
           Contact Disputiq
         </h1>
         <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-          Have a question about using Disputiq or need help organizing a dispute? Our team is here to assist.
+          A monitored support mailbox is not published yet, so this page cannot send us a message. For a platform dispute, use the grievance contacts and guides — each checked against the company's official page.
         </p>
       </div>
 
@@ -40,21 +40,21 @@ export default function ContactPage() {
               <Mail className="w-4 h-4 text-electric-indigo shrink-0 mt-0.5" />
               <div>
                 <span className="font-bold text-dark-900 block">Email</span>
-                <span className="text-slate-600 font-mono">support@disputiq.in</span>
+                <span className="text-slate-600">No support mailbox published yet</span>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <Phone className="w-4 h-4 text-electric-indigo shrink-0 mt-0.5" />
               <div>
                 <span className="font-bold text-dark-900 block">Hours</span>
-                <span className="text-slate-600">Mon - Sat: 9:30 AM - 6:30 PM IST</span>
+                <span className="text-slate-600">Not published</span>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <MapPin className="w-4 h-4 text-electric-indigo shrink-0 mt-0.5" />
               <div>
                 <span className="font-bold text-dark-900 block">Location</span>
-                <span className="text-slate-600">Bengaluru, Karnataka, India</span>
+                <span className="text-slate-600">India</span>
               </div>
             </div>
           </div>
@@ -65,9 +65,9 @@ export default function ContactPage() {
           {submitted ? (
             <div className="py-12 text-center space-y-3">
               <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto stroke-[2.5]" />
-              <h3 className="text-lg font-black text-dark-900">Message Received</h3>
+              <h3 className="text-lg font-black text-dark-900">Message not sent</h3>
               <p className="text-xs text-slate-600 max-w-xs mx-auto font-medium">
-                Thank you for contacting Disputiq. Our team will review your query and get back to you shortly.
+                This form is not connected to a mailbox yet, so nothing was sent or stored. Please use the guides and platform contacts for your dispute.
               </p>
             </div>
           ) : (
@@ -112,7 +112,7 @@ export default function ContactPage() {
                 type="submit"
                 className="w-full py-3 rounded-xl bg-dark-900 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider border border-black/10 shadow-editorial-sm transition-all flex items-center justify-center gap-2"
               >
-                <Send className="w-4 h-4 text-electric-lime" /> Send Message
+                <Send className="w-4 h-4 text-electric-lime" /> Check sending status
               </button>
             </form>
           )}

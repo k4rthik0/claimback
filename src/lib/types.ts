@@ -25,7 +25,7 @@ export type ActionType =
   | 'follow_up_complaint'
   | 'escalate_grievance'
   | 'national_consumer_helpline'
-  | 'consumer_commission_edaakhil'
+  | 'consumer_commission_ejagriti'
   | 'rbi_ombudsman'
   | 'record_resolution';
 
@@ -69,7 +69,6 @@ export interface User {
   phone?: string;
   role: 'user' | 'admin';
   created_at: string;
-  is_demo?: boolean;
 }
 
 export interface Profile {
@@ -96,6 +95,9 @@ export interface Platform {
     address?: string;
     tat_hours?: number;
     notes?: string;
+    source_url?: string;
+    checked_at?: string;
+    scope_note?: string;
   };
   official_policy_url: string;
   official_consumer_information: string;
@@ -301,7 +303,6 @@ export interface Case {
   next_action_type: ActionType;
   created_at: string;
   updated_at: string;
-  is_demo?: boolean;
   evidence?: Evidence[];
   timeline?: TimelineEvent[];
   communications?: Communication[];
