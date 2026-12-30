@@ -11,7 +11,7 @@ export default function Home(){
  const card="editorial-card p-6 sm:p-7";
  return <div className="text-dark-900">
   {/* Immersive rounded-frame hero, full viewport width */}
-  <section className="px-3 sm:px-5 lg:pl-28 lg:pr-8 pt-3">
+  <section className="px-3 sm:px-5 lg:pl-[6.25rem] lg:pr-5 pt-3 sm:pt-5">
    <div className="hero-sky relative overflow-hidden rounded-[2.5rem] sm:rounded-[3rem] min-h-[calc(100svh-6.5rem)] flex flex-col">
     <HeroAmbient />
     {/* Curved arch silhouettes, CSS only */}
@@ -134,7 +134,7 @@ export default function Home(){
    </div>
   </section>
 
-  <section className="px-3 sm:px-5 lg:pl-28 lg:pr-8 py-10">
+  <section className="px-3 sm:px-5 lg:pl-[6.25rem] lg:pr-5 py-10">
    <div className="hero-sky relative overflow-hidden rounded-[2.5rem] px-6 sm:px-12 py-16 sm:py-20">
     <HeroAmbient />
     <div className="relative flex flex-wrap items-end justify-between gap-6">

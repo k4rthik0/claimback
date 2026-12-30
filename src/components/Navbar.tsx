@@ -25,7 +25,7 @@ export default function Navbar() {
   const active = (href: string) => href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/');
   return <>
     {/* Floating glass pill nav, full viewport width */}
-    <header className="sticky top-3 z-40 px-3 sm:px-5 lg:pl-28 lg:pr-8">
+    <header className="sticky top-3 sm:top-5 z-40 px-3 sm:px-5 lg:pl-[6.25rem] lg:pr-5">
       <div className="glass-panel nav-notch rounded-full pl-2 pr-2 py-2 flex items-center justify-between gap-3">
         <Link href="/" className="shrink-0 rounded-full bg-white px-5 py-2.5 text-lg font-extrabold tracking-tight text-dark-900 shadow-editorial-sm">Disputiq</Link>
         <nav className="hidden xl:flex items-center gap-1 rounded-full bg-white/50 px-2 py-1">

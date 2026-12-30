@@ -108,12 +108,13 @@ main .editorial-card:active, main .glass:active, main .glass-panel:active { tran
   main .editorial-card::after, main .glass::after, main .glass-panel::after { display: none; }
 }
 
-/* Full-bleed shell: content uses the whole viewport, modest padding only.
-   Desktop left padding clears the fixed icon rail. */
-.page-shell { width: 100%; padding-left: 1rem; padding-right: 1rem; }
-@media (min-width: 640px) { .page-shell { padding-left: 1.5rem; padding-right: 1.5rem; } }
-@media (min-width: 1024px) { .page-shell { padding-left: 7rem; padding-right: 2rem; } }
-@media (min-width: 1536px) { .page-shell { padding-left: 7.5rem; padding-right: 2.5rem; } }
+/* Full-bleed shell with one symmetrical gutter everywhere: 12px mobile,
+   20px from sm up. Desktop left padding = rail offset (20px) + rail
+   width (60px) + the same 20px gutter, so the gap between the icon
+   rail and content equals the top (nav) and right gaps. */
+.page-shell { width: 100%; padding-left: 0.75rem; padding-right: 0.75rem; }
+@media (min-width: 640px) { .page-shell { padding-left: 1.25rem; padding-right: 1.25rem; } }
+@media (min-width: 1024px) { .page-shell { padding-left: 6.25rem; padding-right: 1.25rem; } }
 
 /* Immersive hero backdrop, CSS only: soft blue sky, cloud bands, sun glow,
    layered arch silhouettes echoing the reference's curved architecture. */
