@@ -12,7 +12,7 @@ export default function Home(){
  return <div className="text-dark-900">
   {/* Immersive rounded-frame hero, full viewport width */}
   <section className="px-3 sm:px-5 lg:pl-[6.25rem] lg:pr-5 pt-3 sm:pt-5">
-   <div className="hero-sky relative overflow-hidden rounded-[2.5rem] sm:rounded-[3rem] min-h-[calc(100svh-6.5rem)] flex flex-col">
+   <div className="hero-sky relative overflow-hidden rounded-[2.5rem] sm:rounded-[3rem] min-h-[calc(100svh-7.625rem)] flex flex-col">
     <HeroAmbient />
     {/* Curved arch silhouettes, CSS only */}
     <div className="hero-arch absolute -bottom-40 left-[38%] w-[46rem] h-[30rem] rounded-t-full pointer-events-none hidden md:block" />

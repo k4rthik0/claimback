@@ -30,7 +30,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <HoverTiles />
           <ServiceWorker />
           <Navbar />
-          <main className="flex-1 pb-28 lg:pb-0">{children}</main>
+          {/* Sticky nav (top-3/top-5) is visually offset 12/20px but keeps its
+              in-flow height, so content would sit 0/2px below the pill.
+              This padding restores a 12px (mobile) / 20px (sm+) gap below
+              the nav on every page, matching the nav-top and rail gutters. */}
+          <main className="flex-1 pt-3 sm:pt-[18px] pb-28 lg:pb-0">{children}</main>
           <Footer />
         </ToastProvider>
       </body>
