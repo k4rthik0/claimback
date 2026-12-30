@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <HoverTiles />
           <ServiceWorker />
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 pb-24 lg:pb-0">{children}</main>
           <Footer />
         </ToastProvider>
       </body>

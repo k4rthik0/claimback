@@ -5,7 +5,7 @@ import { ExternalLink, Mail, Clock } from 'lucide-react';
 
 export default function PlatformsPage() {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-dark-900">
+    <div className="page-shell py-12 space-y-10 text-dark-900">
       {/* Header */}
       <div className="space-y-2 max-w-2xl text-left">
         <span className="text-xs font-mono font-bold uppercase tracking-wider text-electric-indigo">

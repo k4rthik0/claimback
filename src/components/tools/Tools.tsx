@@ -5,7 +5,7 @@ import { PLATFORMS_DATA } from '@/lib/platforms-data';
 import { buildDraft, deadlines, evidenceChecklist, fmtDate, downloadIcs, loadChecklist, loadDrafts, loadTrackedCase, markRecent, platformBySlug, recentTools, saveDraft, shareTool, storeChecklist, storeDrafts, storeTrackedCase, whatsappUrl, SavedDraft, Tone, Lang } from '@/lib/tools';
 import { scamCheck } from '@/lib/self-serve';
 
-const card = 'rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md p-6 shadow-editorial space-y-3';
+const card = 'editorial-card p-6 sm:p-7 space-y-3';
 const inp = 'w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm';
 const btn = 'px-5 py-2.5 rounded-full bg-dark-900 text-white text-sm font-bold';
 const btn2 = 'px-4 py-2.5 rounded-full bg-white border border-black/10 text-sm font-bold';
@@ -32,16 +32,16 @@ export function ToolsIndex() {
     const ia = recent.indexOf(a.slug), ib = recent.indexOf(b.slug);
     return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
   });
-  return <main className="max-w-5xl mx-auto px-4 sm:px-6 py-14 space-y-8 text-dark-900">
+  return <main className="page-shell py-12 space-y-8 text-dark-900">
     <header className="space-y-3">
-      <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">Free tools. No login.</h1>
+      <h1 className="text-5xl sm:text-7xl font-extrabold tracking-tight">Free tools. No login.</h1>
       <p className="text-slate-600 max-w-2xl">Everything runs in your browser. Contacts are verified against each company&apos;s official page (checked 30 Dec 2026) — unverified addresses are removed, never guessed.</p>
       <Share title="Disputiq free tools" text="Verified grievance contacts, refund letter generator and scam checker — free, no login:" />
     </header>
-    <div className="grid md:grid-cols-2 gap-5">
+    <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
       {ordered.map(t => <article key={t.slug} className={card}>
         {recent.includes(t.slug) && <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recently used</span>}
-        <h2 className="text-xl font-extrabold tracking-tight">{t.name}</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight">{t.name}</h2>
         <p className="text-sm text-slate-600">{t.desc}</p>
         <Link href={t.href} className="inline-block font-bold underline text-sm">Open tool →</Link>
       </article>)}
@@ -66,7 +66,7 @@ function DraftForm({ tool, letter }: { tool: string; letter?: boolean }) {
     w.document.write(`<html><head><title>${draft.subject}</title><style>body{font-family:Georgia,serif;max-width:700px;margin:40px auto;line-height:1.6;white-space:pre-wrap;padding:0 20px}</style></head><body>${draft.body.replace(/</g, '&lt;')}</body></html>`);
     w.document.close(); w.focus(); w.print();
   };
-  return <div className="grid md:grid-cols-2 gap-5 items-start">
+  return <div className="grid lg:grid-cols-2 gap-5 items-start">
     <section className={card}>
       <label className="text-xs font-bold block">Platform
         <select className={inp} value={f.platformSlug} onChange={e => set('platformSlug', e.target.value)}>
@@ -112,14 +112,14 @@ function DraftForm({ tool, letter }: { tool: string; letter?: boolean }) {
 }
 
 export function GrievanceDirectory() {
-  return <main className="max-w-5xl mx-auto px-4 sm:px-6 py-14 space-y-8 text-dark-900">
+  return <main className="page-shell py-12 space-y-8 text-dark-900">
     <header className="space-y-3">
       <h1 className="text-4xl font-extrabold tracking-tight">Grievance email directory</h1>
       <p className="text-slate-600 max-w-2xl">Verified contacts only, checked 30 Dec 2026 against each company&apos;s official privacy policy, terms or grievance page. Pick a platform, fill four lines, copy or open in your mail app. No login.</p>
       <Share title="Grievance email directory" text="Verified Amazon/Flipkart/Meesho/Myntra/Zomato/Zepto grievance emails + ready draft:" />
     </header>
-    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-      {PLATFORMS_DATA.map(p => <div key={p.slug} className="rounded-2xl border border-black/10 bg-white/70 p-4 text-sm space-y-1">
+    <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      {PLATFORMS_DATA.map(p => <div key={p.slug} className="editorial-card !rounded-3xl p-5 text-sm space-y-1">
         <b>{p.name}</b>
         <p className="font-mono text-xs break-all">{p.grievance_information.email || 'No verified email — removed'}</p>
         <a className="underline text-xs font-bold" href={p.grievance_information.source_url} target="_blank" rel="noreferrer">Official source</a>
@@ -131,7 +131,7 @@ export function GrievanceDirectory() {
 }
 
 export function RefundLetter() {
-  return <main className="max-w-5xl mx-auto px-4 sm:px-6 py-14 space-y-8 text-dark-900">
+  return <main className="page-shell py-12 space-y-8 text-dark-900">
     <header className="space-y-3">
       <h1 className="text-4xl font-extrabold tracking-tight">Refund letter generator</h1>
       <p className="text-slate-600 max-w-2xl">A proper refund/grievance letter in a minute — polite or firm, English or Hindi. Print it or save as PDF from your browser, or open it in your mail app addressed to the verified grievance email.</p>
@@ -146,16 +146,18 @@ export function ScamCheckerTool() {
   const [r, setR] = useState<any>(null);
   const [copied, setCopied] = useState(false);
   useEffect(() => { markRecent('scam-checker'); }, []);
-  return <main className="max-w-2xl mx-auto px-4 py-14 space-y-6 text-dark-900">
+  return <main className="page-shell py-12 space-y-6 text-dark-900">
     <header className="space-y-3">
       <h1 className="text-4xl font-extrabold tracking-tight">Scam checker</h1>
       <p className="text-slate-600">Paste a seller, store link or GSTIN before you pay. Rule-based red flags, instantly, in your browser — nothing is sent anywhere.</p>
       <Share title="Scam checker" text="Check a seller/store link/GSTIN for scam red flags before paying:" />
     </header>
     <div className={card}>
+      <div className="grid lg:grid-cols-3 gap-3">
       <input className={inp} placeholder="Seller name / how they asked you to pay" value={f.seller} onChange={e => setF({ ...f, seller: e.target.value })} />
       <input className={inp} placeholder="Store or product link" value={f.link} onChange={e => setF({ ...f, link: e.target.value })} />
       <input className={inp} placeholder="GSTIN (optional)" value={f.gstin} onChange={e => setF({ ...f, gstin: e.target.value })} />
+      </div>
       <button onClick={() => setR(scamCheck(f))} className={btn}>Check</button>
     </div>
     {r && <section className={card}>
@@ -198,7 +200,7 @@ export function MyChecklist() {
     } catch { setMsg('That file could not be read as a Disputiq export.'); }
   };
   const done = CHECK_ITEMS.filter(i => checks[i]).length;
-  return <main className="max-w-3xl mx-auto px-4 py-14 space-y-6 text-dark-900">
+  return <main className="page-shell py-12 space-y-6 text-dark-900">
     <header className="space-y-3">
       <h1 className="text-4xl font-extrabold tracking-tight">My checklist & saved drafts</h1>
       <p className="text-slate-600">Stored only in this browser (localStorage) — no account, nothing uploaded. Export a JSON backup before clearing browser data.</p>

@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 export default function Footer() {
   return <footer className="border-t border-black/5 mt-10">
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-3 gap-6 text-sm text-slate-600">
+    <div className="page-shell py-10 grid sm:grid-cols-3 gap-6 text-sm text-slate-600">
       <div className="space-y-2">
         <p className="text-lg font-extrabold tracking-tight text-dark-900">Disputiq</p>
         <p>Free, no-login tools for Indian consumer disputes. Everything runs in your browser; saved drafts stay on your device.</p>
@@ -30,7 +30,7 @@ export default function Footer() {
         </ul>
       </div>
     </div>
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-8 text-xs text-slate-500">
+    <div className="page-shell pb-28 lg:pb-8 text-xs text-slate-500">
       Disputiq is an informational self-help tool, <strong>not</strong> a law firm. It does not provide legal advice or representation and does not guarantee outcomes. Verify contacts on the official source linked for each platform before sending.
     </div>
   </footer>;

@@ -85,3 +85,46 @@ h1,h2,h3 { letter-spacing: -0.03em; }
   main .editorial-card, main .glass { transform: none !important; }
   main .editorial-card::after, main .glass::after { display: none; }
 }
+
+/* Full-bleed shell: content uses the whole viewport, modest padding only.
+   Desktop left padding clears the fixed icon rail. */
+.page-shell { width: 100%; padding-left: 1rem; padding-right: 1rem; }
+@media (min-width: 640px) { .page-shell { padding-left: 1.5rem; padding-right: 1.5rem; } }
+@media (min-width: 1024px) { .page-shell { padding-left: 7rem; padding-right: 2rem; } }
+@media (min-width: 1536px) { .page-shell { padding-left: 7.5rem; padding-right: 2.5rem; } }
+
+/* Immersive hero backdrop, CSS only: soft blue sky, cloud bands, sun glow,
+   layered arch silhouettes echoing the reference's curved architecture. */
+.hero-sky {
+  background:
+    radial-gradient(46rem 26rem at 82% 8%, rgba(255,255,255,0.75), transparent 60%),
+    radial-gradient(60rem 30rem at 18% 0%, rgba(255,255,255,0.45), transparent 62%),
+    linear-gradient(180deg, #5d92d8 0%, #84aede 34%, #b9d2f2 62%, #e6effc 100%);
+}
+.hero-clouds {
+  background:
+    radial-gradient(38rem 7rem at 22% 26%, rgba(255,255,255,0.5), transparent 70%),
+    radial-gradient(30rem 6rem at 68% 18%, rgba(255,255,255,0.42), transparent 70%),
+    radial-gradient(44rem 8rem at 52% 44%, rgba(255,255,255,0.30), transparent 72%);
+}
+.hero-arch {
+  border: 1.5px solid rgba(255,255,255,0.55);
+  background: linear-gradient(180deg, rgba(255,255,255,0.20), rgba(255,255,255,0.04));
+  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+}
+.hero-floor {
+  background: linear-gradient(180deg, transparent, rgba(247,247,245,0.92) 78%, #f7f7f5);
+}
+.glass-panel {
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(255,255,255,0.7);
+  box-shadow: 0 24px 60px -24px rgba(17,17,17,0.35), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+.nav-notch { position: relative; }
+.nav-notch::before, .nav-notch::after {
+  content: ""; position: absolute; top: 50%; width: 2.25rem; height: 2.25rem;
+  border-radius: 9999px; background: transparent; pointer-events: none;
+}
+.rail-btn { transition: all .2s cubic-bezier(.16,1,.3,1); }
+.rail-btn:hover { transform: translateY(-1px); background: rgba(255,255,255,0.95); }

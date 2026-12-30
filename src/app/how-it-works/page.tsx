@@ -84,7 +84,7 @@ export default function HowItWorksPage() {
   ];
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12 text-dark-900">
+    <div className="page-shell py-12 sm:py-16 space-y-12 text-dark-900">
       {/* Header */}
       <div className="space-y-3 max-w-3xl text-left">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-electric-limeGlow border border-black/10 shadow-editorial-sm text-xs font-mono font-bold text-dark-900">
