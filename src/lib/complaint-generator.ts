@@ -208,7 +208,7 @@ export function generateComplaintDraft(
       '6. RELIEF SOUGHT:',
       `Refund of full transaction value of ${amountFormatted} along with confirmation of payment UTR.`,
       '',
-      '7. LIST OF UPLOADED DOCUMENTS:',
+      '7. LIST OF ATTACHED DOCUMENTS:',
       evidenceListText,
       '',
       '[Informational Notice: This summary is prepared by Disputiq for submission on the official Department of Consumer Affairs portal at https://consumerhelpline.gov.in]'

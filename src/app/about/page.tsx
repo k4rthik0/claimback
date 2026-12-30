@@ -13,7 +13,7 @@ export default function AboutPage() {
           Empowering Indian consumers with structured evidence.
         </h1>
         <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-          Disputiq helps consumers organise delayed-refund, wrong-delivery and support-loop disputes into a clear case file.
+          Disputiq helps consumers handle delayed-refund, wrong-delivery and support-loop disputes with a clear evidence checklist and ready drafts.
         </p>
       </div>
 
@@ -26,7 +26,7 @@ export default function AboutPage() {
           Most consumers already have the necessary documentation: tax invoices, UPI debit receipts, doorstep pickup slips, and chat logs. However, without structured organization, their legitimate claims are easily ignored.
         </p>
         <p>
-          Disputiq turns fragmented screenshots into an organised case file you can send to support, a grievance officer, or the National Consumer Helpline.
+          Disputiq helps you list the evidence you have and draft what to send to support, a grievance officer, or the National Consumer Helpline. Your files stay on your device.
         </p>
       </div>
 

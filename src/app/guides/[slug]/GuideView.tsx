@@ -161,7 +161,7 @@ export default function GuideView() {
           Facing this exact dispute?
         </h2>
         <p className="text-slate-300 text-xs max-w-sm mx-auto leading-relaxed">
-          Let Disputiq automatically organize your documents, compute your evidence score, and generate your grievance letter.
+          Tick off the evidence you have, see your readiness score, and generate your grievance letter. Your files stay on your device.
         </p>
         <div className="pt-1">
           <Link

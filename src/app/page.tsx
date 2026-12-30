@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { ArrowUpRight, BadgeCheck, Mail, FileText, ShieldCheck } from 'lucide-react';
 import HeroAmbient from '@/components/HeroAmbient';
 const evidence=[['Tax invoice',22],['Payment proof',20],['Delivery or pickup record',20],['Platform’s own words',18],['Photos of the problem',10],['Record of your attempts',10]] as const;
-const platforms=['Amazon India','Flipkart','Meesho','Myntra','Zomato','Zepto'];
+const platforms=[['Amazon India','amazon-india'],['Flipkart','flipkart'],['Meesho','meesho'],['Myntra','myntra'],['Zomato','zomato'],['Zepto','zepto']] as const;
 export default function Home(){
- const [have,setHave]=useState<boolean[]>([true,true,true,false,false,false]);
+ const [have,setHave]=useState<boolean[]>([false,false,false,false,false,false]);
  const score=evidence.reduce((a,e,i)=>a+(have[i]?e[1]:0),0);
  const card="editorial-card p-6 sm:p-7";
  return <div className="text-dark-900">
@@ -29,8 +29,8 @@ export default function Home(){
      {/* Glass overlay: verified contacts — balances the hero's right half */}
      <div className="lg:col-span-4 glass-panel rounded-[2rem] p-6 space-y-3">
       <p className="text-xs font-bold uppercase tracking-wider text-slate-600">Verified contacts</p>
-      <div className="flex flex-wrap gap-2">{platforms.map(p=>
-       <Link key={p} href="/playbooks" className="px-3.5 py-1.5 rounded-full bg-white/80 text-sm font-bold">{p}</Link>)}</div>
+      <div className="flex flex-wrap gap-2">{platforms.map(([p,slug])=>
+       <Link key={slug} href={`/platforms/${slug}`} className="px-3.5 py-1.5 rounded-full bg-white/80 text-sm font-bold">{p}</Link>)}</div>
       <p className="text-sm text-slate-700">Checked against each company’s official page. Unverified addresses are removed, never guessed.</p>
       <Link href="/playbooks" className="inline-block font-bold underline text-sm">Platform playbooks →</Link>
      </div>
@@ -85,7 +85,7 @@ export default function Home(){
   </section>
 
   <section className="page-shell py-6 grid md:grid-cols-3 gap-5">
-   {[['Evidence is scattered','Invoice in email, UPI proof in one app, chat buried in another. Disputiq brings it into one case file.'],
+   {[['Evidence is scattered','Invoice in email, UPI proof in one app, chat buried in another. Disputiq gives you a checklist of what to gather and keep ready.'],
      ['Support loops you','Bots promise, tickets close. The ladder shows who is next and which deadlines apply.'],
      ['Small refunds, big effort','For ₹500, ready drafts and deadlines make it a ten-minute job.']]
      .map(([t,d])=><article key={t} className={card}><h2 className="font-extrabold tracking-tight text-xl">{t}</h2><p className="text-sm text-slate-600 mt-2">{d}</p></article>)}
@@ -94,7 +94,7 @@ export default function Home(){
   <section className="page-shell py-14 space-y-6">
    <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight">How it works</h2>
    <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">{[['1','Tell us what happened','Plain words. Order, amount, what went wrong.'],
-    ['2','Drop your evidence','Invoice, payment proof, chats, photos, courier slip.'],
+    ['2','Gather your evidence','Keep invoice, payment proof, chats, photos and courier slip ready, and tick them off.'],
     ['3','Follow the ladder','Support → grievance officer (48h) → NCH 1915 → e-Jagriti, drafts ready.'],
     ['4','Track the refund','Promised date, overdue alerts, mark credited when it lands.']]
     .map(([n,t,d])=><article key={n} className={card}><div className="text-5xl font-extrabold tracking-tight">{n}</div><h3 className="font-bold mt-3">{t}</h3><p className="text-sm text-slate-600 mt-1">{d}</p></article>)}</div>
@@ -118,8 +118,8 @@ export default function Home(){
 
   <section className="page-shell py-14 space-y-6">
    <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight">Platform playbooks</h2>
-   <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">{platforms.map(p=>
-    <Link key={p} href="/playbooks" className="editorial-card p-5 font-extrabold tracking-tight flex items-center justify-between gap-2">{p}<ArrowUpRight size={17}/></Link>)}</div>
+   <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">{platforms.map(([p,slug])=>
+    <Link key={slug} href={`/platforms/${slug}`} className="editorial-card p-5 font-extrabold tracking-tight flex items-center justify-between gap-2">{p}<ArrowUpRight size={17}/></Link>)}</div>
    <p className="text-sm text-slate-600">Grievance contacts, what to say, evidence to gather. Plus a <Link className="underline font-bold" href="/tools/scam-checker">scam checker</Link> before you pay a new seller.</p>
   </section>
 

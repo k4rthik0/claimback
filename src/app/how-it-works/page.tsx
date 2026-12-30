@@ -2,16 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import {
-  FileText,
-  UploadCloud,
-  Cpu,
-  Scale,
-  Clock,
-  ArrowRight,
-  CheckCircle2,
-  Sparkles
-} from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
 export default function HowItWorksPage() {
   
@@ -34,20 +25,20 @@ export default function HowItWorksPage() {
       title: 'Add your evidence',
       subtitle: 'Gather invoices, receipts, screenshots, and photos',
       description:
-        'Upload tax invoices, UPI / Bank debit receipts, support chat transcripts, unboxing photos, and courier return handover slips. Disputiq accepts PDFs, PNGs, JPGs, and WEBP files without requiring pre-sorting.',
+        'Keep tax invoices, UPI / bank debit receipts, support chat transcripts, unboxing photos and courier return handover slips ready on your device, and tick off what you have. Nothing is uploaded to Disputiq.',
       typicalItems: [
         'Official Amazon / Flipkart Tax Invoice (PDF)',
         'UPI Bank Debit / GPay transaction receipt (UTR proof)',
         'Doorstep courier return pickup slip (AWB handover)'
       ],
-      tag: 'STAGE 2 // EVIDENCE INBOX'
+      tag: 'STAGE 2 // EVIDENCE CHECKLIST'
     },
     {
       num: '03',
-      title: 'Disputiq organizes it',
-      subtitle: 'You confirm the details; Disputiq builds the timeline',
+      title: 'Tick what you have',
+      subtitle: 'You confirm the details; the checklist tracks them',
       description:
-        'Disputiq does not guess facts from your documents. You enter and confirm the order ID, amount and dates, and the case timeline is built from what you provide.',
+        'Disputiq does not read your documents. You enter and confirm the order ID, amount and dates, and tick the evidence you have gathered.',
       typicalItems: [
         'You enter the order ID and amount',
         'Aligns delivery and return handover dates',
@@ -71,12 +62,12 @@ export default function HowItWorksPage() {
     {
       num: '05',
       title: 'Know what to do next',
-      subtitle: 'One case file with deadline reminders',
+      subtitle: 'Deadlines and drafts in one checklist',
       description:
-        'Track the 48-hour acknowledgement and one-month redressal timeline under Rule 4(5) of the Consumer Protection (E-Commerce) Rules, 2020, and download a PDF case summary.',
+        'Track the 48-hour acknowledgement and one-month redressal timeline under Rule 4(5) of the Consumer Protection (E-Commerce) Rules, 2020, and print or save your letter as a PDF from your browser.',
       typicalItems: [
         '48-hour acknowledgement deadline tracker',
-        'Printable Disputiq Case Dossier (PDF)',
+        'Printable refund letter (PDF via your browser)',
         'Docket / ticket numbers log'
       ],
       tag: 'STAGE 5 // NEXT ACTION'
@@ -98,7 +89,7 @@ export default function HowItWorksPage() {
         </h1>
 
         <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-          We transform messy screenshots, invoices, and support chats into structured, evidence-backed consumer dispute cases.
+          A checklist and ready drafts help you use your screenshots, invoices and support chats in a clear consumer dispute.
         </p>
       </div>
 
@@ -150,7 +141,7 @@ export default function HowItWorksPage() {
       <div className="rounded-3xl border border-black/10 bg-dark-900 text-white p-8 sm:p-12 text-center space-y-4 shadow-editorial-lg">
         <div className="space-y-1">
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-electric-lime block">
-            READY TO ORGANIZE YOUR EVIDENCE?
+            READY TO GATHER YOUR EVIDENCE?
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
             Start a case.
@@ -158,7 +149,7 @@ export default function HowItWorksPage() {
         </div>
 
         <p className="text-slate-300 text-xs sm:text-sm max-w-md mx-auto leading-relaxed font-medium">
-          Upload whatever documents you have. Disputiq will construct your timeline, calculate case readiness, and prepare your next step.
+          Tick off the documents you have. Disputiq calculates your readiness score and prepares your next step — your files stay on your device.
         </p>
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
