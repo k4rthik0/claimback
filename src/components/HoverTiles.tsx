@@ -1,14 +1,20 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 /**
- * Reactive tiles everywhere in <main>: lift and tilt slightly toward the
- * cursor with a blue sheen following the pointer (fine pointers), and a
- * sheen flash on touch. Respects prefers-reduced-motion.
+ * Reactive tiles everywhere in <main>: lift with a blue sheen following
+ * the pointer (fine pointers), and a sheen flash on touch. Tilt toward
+ * the cursor is landing-page only — on tool/form pages it feels weird
+ * while filling in details. Respects prefers-reduced-motion.
  */
 export default function HoverTiles() {
+  const pathname = usePathname();
+  const tilt = pathname === '/';
+
   useEffect(() => {
+    document.documentElement.classList.toggle('tile-tilt', tilt);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const selector = 'main .editorial-card, main .glass, main .glass-panel';
@@ -35,8 +41,10 @@ export default function HoverTiles() {
         const py = (e.clientY - r.top) / r.height;
         el.style.setProperty('--mx', `${px * 100}%`);
         el.style.setProperty('--my', `${py * 100}%`);
-        el.style.setProperty('--ry', `${(px - 0.5) * 3.5}deg`);
-        el.style.setProperty('--rx', `${(0.5 - py) * 3.5}deg`);
+        if (tilt) {
+          el.style.setProperty('--ry', `${(px - 0.5) * 3.5}deg`);
+          el.style.setProperty('--rx', `${(0.5 - py) * 3.5}deg`);
+        }
         el.classList.add('tile-active');
       });
     };
@@ -69,7 +77,7 @@ export default function HoverTiles() {
       document.documentElement.removeEventListener('pointerleave', onLeave);
       if (active) reset(active);
     };
-  }, []);
+  }, [tilt]);
 
   return null;
 }

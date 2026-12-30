@@ -59,9 +59,11 @@ h1,h2,h3 { letter-spacing: -0.03em; }
   *,::before,::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
 
-/* Reactive tiles everywhere in <main>: lift + slight tilt toward cursor,
-   blue sheen following the pointer, brighter border, deeper shadow,
-   arrow/icon shift. Touch gets a sheen flash + press feedback. */
+/* Reactive tiles everywhere in <main>: lift, blue sheen following the
+   pointer, brighter border, deeper shadow, arrow/icon shift. Tilt
+   toward the cursor is landing-page only (html.tile-tilt, set by
+   HoverTiles) — no tilt on tool/form pages while filling details.
+   Touch gets a sheen flash + press feedback. */
 main .editorial-card, main .glass, main .glass-panel {
   position: relative;
   transition: transform .45s cubic-bezier(.22, 1.36, .36, 1), box-shadow .45s ease, border-color .3s ease;
@@ -75,16 +77,24 @@ main .editorial-card::after, main .glass::after, main .glass-panel::after {
 main .editorial-card svg, main .glass svg, main .glass-panel svg { transition: transform .3s cubic-bezier(.16,1,.3,1); }
 @media (hover: hover) and (pointer: fine) {
   main .editorial-card, main .glass, main .glass-panel {
-    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
     will-change: transform;
+  }
+  html.tile-tilt main .editorial-card, html.tile-tilt main .glass, html.tile-tilt main .glass-panel {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
   }
   main .editorial-card.tile-active, main .glass.tile-active, main .glass-panel.tile-active,
   main .editorial-card:focus-within, main .glass:focus-within, main .glass-panel:focus-within {
-    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+    transform: translateY(-4px);
     border-color: rgba(111,168,232,0.75);
     box-shadow: 0 24px 48px -16px rgba(0,0,0,0.16), 0 8px 24px -8px rgba(111,168,232,0.30),
       inset 0 1px 0 rgba(255,255,255,0.85);
     transition: transform .18s ease-out, box-shadow .3s ease, border-color .3s ease;
+  }
+  html.tile-tilt main .editorial-card.tile-active, html.tile-tilt main .glass.tile-active,
+  html.tile-tilt main .glass-panel.tile-active,
+  html.tile-tilt main .editorial-card:focus-within, html.tile-tilt main .glass:focus-within,
+  html.tile-tilt main .glass-panel:focus-within {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
   }
   main .tile-active::after, main .editorial-card:focus-within::after,
   main .glass:focus-within::after, main .glass-panel:focus-within::after { opacity: 1; }
