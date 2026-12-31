@@ -22,7 +22,7 @@ export default function HowItWorksPage() {
     },
     {
       num: '02',
-      title: 'Add your evidence',
+      title: 'Gather your evidence',
       subtitle: 'Gather invoices, receipts, screenshots, and photos',
       description:
         'Keep tax invoices, UPI / bank debit receipts, support chat transcripts, unboxing photos and courier return handover slips ready on your device, and tick off what you have. Nothing is uploaded to Disputiq.',
